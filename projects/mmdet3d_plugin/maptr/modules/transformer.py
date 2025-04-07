@@ -95,7 +95,7 @@ class MapTRPerceptionTransformer(BaseModule):
         self.cams_embeds = nn.Parameter(
             torch.Tensor(self.num_cams, self.embed_dims))
         self.reference_points = nn.Linear(self.embed_dims, 2) if not self.z_cfg['gt_z_flag'] \
-                            else nn.Linear(self.embed_dims, 3)
+                            else nn.Linear(self.embed_dims, 3) #TODO: 参考点怎么用
         self.can_bus_mlp = nn.Sequential(
             nn.Linear(18, self.embed_dims // 2),
             nn.ReLU(inplace=True),
@@ -376,10 +376,10 @@ class MapTRPerceptionTransformer(BaseModule):
         depth = ouput_dic['depth']
         bs = mlvl_feats[0].size(0)
         query_pos, query = torch.split(
-            object_query_embed, self.embed_dims, dim=1)
+            object_query_embed, self.embed_dims, dim=1) #TODO：怎么理解
         query_pos = query_pos.unsqueeze(0).expand(bs, -1, -1)
         query = query.unsqueeze(0).expand(bs, -1, -1)
-        reference_points = self.reference_points(query_pos)
+        reference_points = self.reference_points(query_pos) # TODO:参考点的作用
         reference_points = reference_points.sigmoid()
         init_reference_out = reference_points
 
@@ -391,7 +391,7 @@ class MapTRPerceptionTransformer(BaseModule):
             = self.format_feats(mlvl_feats)
 
         inter_states, inter_references = self.decoder(
-            query=query,
+            query=query, # 实例和点集合
             key=None,
             value=bev_embed,
             query_pos=query_pos,

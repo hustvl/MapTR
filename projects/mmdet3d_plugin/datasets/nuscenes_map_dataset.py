@@ -1381,7 +1381,7 @@ class CustomNuScenesLocalMapDataset(CustomNuScenesDataset):
         from projects.mmdet3d_plugin.datasets.map_utils.mean_ap import format_res_gt_by_classes
         result_path = osp.abspath(result_path)
         detail = dict()
-        
+        # tzy：AP指标评测
         print('Formating results & gts by classes')
         with open(result_path,'r') as f:
             pred_results = json.load(f)

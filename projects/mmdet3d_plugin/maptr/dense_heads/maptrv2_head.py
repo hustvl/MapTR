@@ -143,12 +143,12 @@ class MapTRv2Head(DETRHead):
         if 'code_size' in kwargs:
             self.code_size = 2 if not z_cfg['pred_z_flag'] else 3
         else:
-            self.code_size = 2
+            self.code_size = 2 #tzy:一个元素的表示，这里的code_size表示[x,y]，所以大小是2
         if code_weights is not None:
             self.code_weights = code_weights
         else:
             self.code_weights = [1.0, 1.0, 1.0,
-                                 1.0, 1.0, 1.0, 1.0, 1.0, 0.2, 0.2]
+                                 1.0, 1.0, 1.0, 1.0, 1.0, 0.2, 0.2] # TODO:是什么
 
         self.bbox_coder = build_bbox_coder(bbox_coder)
         self.pc_range = self.bbox_coder.pc_range
@@ -157,16 +157,18 @@ class MapTRv2Head(DETRHead):
         self.num_cls_fcs = num_cls_fcs - 1
         
 
-        self.query_embed_type = query_embed_type
+        self.query_embed_type = query_embed_type # tzy: 所有点和实例点的区别是什么,
+                                                # 答：所有点和实例点就是论文的两种方案，实例点就是论文提到的分层概念
+                                                #    如果只是使用所有点，指标会比较低
         self.transform_method = transform_method
         self.gt_shift_pts_pattern = gt_shift_pts_pattern
 
-        num_vec = num_vec_one2one + num_vec_one2many
-        num_query = num_vec * num_pts_per_vec
+        num_vec = num_vec_one2one + num_vec_one2many # tzy:这里的就是等效排序的个数
+        num_query = num_vec * num_pts_per_vec 
         self.num_query = num_query
         self.num_vec = num_vec
-        self.num_pts_per_vec = num_pts_per_vec
-        self.num_pts_per_gt_vec = num_pts_per_gt_vec
+        self.num_pts_per_vec = num_pts_per_vec # num_pts_per_vec：一个实例预测多少个点，这里是20
+        self.num_pts_per_gt_vec = num_pts_per_gt_vec # 每个真值实例对于20个点
         self.dir_interval = dir_interval
         self.aux_seg = aux_seg
         self.z_cfg = z_cfg
@@ -260,7 +262,9 @@ class MapTRv2Head(DETRHead):
                                                     self.embed_dims * 2)
             elif self.query_embed_type == 'instance_pts':
                 self.query_embedding = None
+                # instance_embedding的个数等于one2one+one2many的总和
                 self.instance_embedding = nn.Embedding(self.num_vec, self.embed_dims * 2)
+                # pts_embedding的个数仅表示一个实例内部的点数据
                 self.pts_embedding = nn.Embedding(self.num_pts_per_vec, self.embed_dims * 2)
 
     def init_weights(self):
@@ -293,9 +297,9 @@ class MapTRv2Head(DETRHead):
                 Shape [nb_dec, bs, num_query, 9].
         """
         if self.training:
-            num_vec = self.num_vec
+            num_vec = self.num_vec # 论文：one2one+one2many,one2many是为了加速收敛
         else:
-            num_vec = self.num_vec_one2one
+            num_vec = self.num_vec_one2one # 论文：one2one只是用在推理的时候
             # import ipdb;ipdb.set_trace()
 
 
@@ -305,9 +309,9 @@ class MapTRv2Head(DETRHead):
         if self.query_embed_type == 'all_pts':
             object_query_embeds = self.query_embedding.weight.to(dtype)
         elif self.query_embed_type == 'instance_pts':
-            pts_embeds = self.pts_embedding.weight.unsqueeze(0)
-            instance_embeds = self.instance_embedding.weight[0:num_vec].unsqueeze(1)
-            object_query_embeds = (pts_embeds + instance_embeds).flatten(0, 1).to(dtype)
+            pts_embeds = self.pts_embedding.weight.unsqueeze(0) # [1,Pts_dim,embed_dims]
+            instance_embeds = self.instance_embedding.weight[0:num_vec].unsqueeze(1)# [Ins_dim,1,embed_dims]
+            object_query_embeds = (pts_embeds + instance_embeds).flatten(0, 1).to(dtype)# [Ins_dims * Pts_dim, embed_dims]
         if self.bev_embedding is not None:
             bev_queries = self.bev_embedding.weight.to(dtype)
 
@@ -323,7 +327,7 @@ class MapTRv2Head(DETRHead):
         """ attention mask to prevent information leakage
         """
         self_attn_mask = (
-            torch.zeros([num_vec, num_vec,]).bool().to(mlvl_feats[0].device)
+            torch.zeros([num_vec, num_vec,]).bool().to(mlvl_feats[0].device) #[350,350]
         )
         self_attn_mask[self.num_vec_one2one :, 0 : self.num_vec_one2one,] = True
         self_attn_mask[0 : self.num_vec_one2one, self.num_vec_one2one :,] = True
@@ -350,7 +354,7 @@ class MapTRv2Head(DETRHead):
                 self.bev_h,
                 self.bev_w,
                 grid_length=(self.real_h / self.bev_h,
-                             self.real_w / self.bev_w),
+                             self.real_w / self.bev_w),# 每个网格的大小是[0.3m,0.3m]
                 bev_pos=bev_pos,
                 reg_branches=self.reg_branches if self.with_box_refine else None,  # noqa:E501
                 cls_branches=self.cls_branches if self.as_two_stage else None,
@@ -394,7 +398,7 @@ class MapTRv2Head(DETRHead):
             # if not self.z_cfg['gt_z_flag']:
             # tmp = tmp[..., 0:2] if not self.z_cfg['gt_z_flag'] else tmp[..., 0:3]
             # TODO: check if using sigmoid
-            outputs_coord, outputs_pts_coord = self.transform_box(tmp,num_vec=num_vec)
+            outputs_coord, outputs_pts_coord = self.transform_box(tmp,num_vec=num_vec) #这里输出的outputs_coord是实例点集合的最小边界框
 
             outputs_classes_one2one.append(outputs_class[:, 0:self.num_vec_one2one])
             outputs_coords_one2one.append(outputs_coord[:, 0:self.num_vec_one2one])
@@ -605,8 +609,9 @@ class MapTRv2Head(DETRHead):
         num_imgs = len(cls_scores_list)
         gt_bboxes_ignore_list = [
             gt_bboxes_ignore_list for _ in range(num_imgs)
-        ]
+        ] 
 
+        # 这里的single是对batch里面的每个sample进行匹配
         (labels_list, label_weights_list, bbox_targets_list,
          bbox_weights_list, pts_targets_list, pts_weights_list,
          pos_inds_list, neg_inds_list) = multi_apply(
@@ -786,10 +791,10 @@ class MapTRv2Head(DETRHead):
             f'for gt_bboxes_ignore setting to None.'
         gt_vecs_list = copy.deepcopy(gt_bboxes_list)
         # import pdb;pdb.set_trace()
-        all_cls_scores = preds_dicts['all_cls_scores']
-        all_bbox_preds = preds_dicts['all_bbox_preds']
-        all_pts_preds  = preds_dicts['all_pts_preds']
-        enc_cls_scores = preds_dicts['enc_cls_scores']
+        all_cls_scores = preds_dicts['all_cls_scores'] # 分类的得分
+        all_bbox_preds = preds_dicts['all_bbox_preds'] # 每个实例的点集合的边界框
+        all_pts_preds  = preds_dicts['all_pts_preds']  # 所有实例的点集合
+        enc_cls_scores = preds_dicts['enc_cls_scores'] 
         enc_bbox_preds = preds_dicts['enc_bbox_preds']
         enc_pts_preds  = preds_dicts['enc_pts_preds']
 
@@ -806,6 +811,7 @@ class MapTRv2Head(DETRHead):
             gt_bboxes.bbox.to(device) for gt_bboxes in gt_vecs_list]
         gt_pts_list = [
             gt_bboxes.fixed_num_sampled_points.to(device) for gt_bboxes in gt_vecs_list]
+        # 论文：等价替换表示
         if self.gt_shift_pts_pattern == 'v0':
             gt_shifts_pts_list = [
                 gt_bboxes.shift_fixed_num_sampled_points.to(device) for gt_bboxes in gt_vecs_list]
@@ -823,7 +829,7 @@ class MapTRv2Head(DETRHead):
                 gt_bboxes.shift_fixed_num_sampled_points_v4.to(device) for gt_bboxes in gt_vecs_list]
         else:
             raise NotImplementedError
-        all_gt_bboxes_list = [gt_bboxes_list for _ in range(num_dec_layers)]
+        all_gt_bboxes_list = [gt_bboxes_list for _ in range(num_dec_layers)] # num_dec_layers 表示有几个decode层输出结果
         all_gt_labels_list = [gt_labels_list for _ in range(num_dec_layers)]
         all_gt_pts_list = [gt_pts_list for _ in range(num_dec_layers)]
         all_gt_shifts_pts_list = [gt_shifts_pts_list for _ in range(num_dec_layers)]
@@ -831,6 +837,7 @@ class MapTRv2Head(DETRHead):
             gt_bboxes_ignore for _ in range(num_dec_layers)
         ]
         # import pdb;pdb.set_trace()
+        # 每个decoder的输出进行loss_single
         losses_cls, losses_bbox, losses_iou, losses_pts, losses_dir = multi_apply(
             self.loss_single, all_cls_scores, all_bbox_preds,all_pts_preds,
             all_gt_bboxes_list, all_gt_labels_list,all_gt_shifts_pts_list,

@@ -172,7 +172,7 @@ class MapTRAssigner(BaseAssigner):
             return AssignResult(
                 num_gts, assigned_gt_inds, None, labels=assigned_labels), None
 
-        # 2. compute the weighted costs
+        # 2. compute the weighted costs tzy:实例层的匹配
         # classification and bboxcost.
         cls_cost = self.cls_cost(cls_pred, gt_labels)
         # regression L1 cost
@@ -192,7 +192,7 @@ class MapTRAssigner(BaseAssigner):
             pts_pred_interpolated = pts_pred_interpolated.permute(0,2,1).contiguous()
         else:
             pts_pred_interpolated = pts_pred
-        # num_q, num_pts, 2 <-> num_gt, num_pts, 2
+        # num_q, num_pts, 2 <-> num_gt, num_pts, 2 tzy:点集合层的匹配
         pts_cost_ordered = self.pts_cost(pts_pred_interpolated, normalized_gt_pts)
         pts_cost_ordered = pts_cost_ordered.view(num_bboxes, num_gts, num_orders)
         pts_cost, order_index = torch.min(pts_cost_ordered, 2)
