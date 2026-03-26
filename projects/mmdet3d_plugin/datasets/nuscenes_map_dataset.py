@@ -918,6 +918,8 @@ class CustomNuScenesLocalMapDataset(CustomNuScenesDataset):
                  *args, 
                  **kwargs):
         super().__init__(*args, **kwargs)
+        
+        
         self.map_ann_file = map_ann_file
 
         self.queue_length = queue_length
@@ -940,6 +942,29 @@ class CustomNuScenesLocalMapDataset(CustomNuScenesDataset):
         self.is_vis_on_test = False
         self.noise = noise
         self.noise_std = noise_std
+        
+        # ⬇️ [Fix] 徹底清除 Dataset 中所有可能導致 PyTorch DataLoader 多進程 Pickle 失敗的 dict_keys 變數 ⬇️
+        # 解決問題：MapTRv2 的程式碼在不同的物件（本身、eval_configs、vector_map）中散落了 dict_keys 視圖。
+        # 這裡利用 Python 的 vars() 動態掃描物件內的所有變數，只要抓到 dict_keys 格式，就強制轉為安全的 list 格式。
+        
+        # 1. 清除 Dataset 本身的屬性 (包含繼承自父類別的變數)
+        for k, v in list(vars(self).items()):
+            if type(v).__name__ == 'dict_keys':
+                setattr(self, k, list(v))
+                
+        # 2. 清除 nuScenes 評估設定內的屬性
+        if hasattr(self, 'eval_detection_configs'):
+            for k, v in list(vars(self.eval_detection_configs).items()):
+                if type(v).__name__ == 'dict_keys':
+                    setattr(self.eval_detection_configs, k, list(v))
+                    
+        # 3. 清除 MapTRv2 專屬 vector_map 內的屬性
+        if hasattr(self, 'vector_map'):
+            for k, v in list(vars(self.vector_map).items()):
+                if type(v).__name__ == 'dict_keys':
+                    setattr(self.vector_map, k, list(v))
+        # ⬆️ ======================================================================================== ⬆️
+    
     @classmethod
     def get_map_classes(cls, map_classes=None):
         """Get class names of current dataset.

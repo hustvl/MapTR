@@ -211,8 +211,8 @@ def main():
     mask_results = []
     dataset = data_loader.dataset
     have_mask = False
-    # prog_bar = mmcv.ProgressBar(len(CANDIDATE))
-    prog_bar = mmcv.ProgressBar(len(dataset))
+    prog_bar = mmcv.ProgressBar(len(CANDIDATE))
+    #prog_bar = mmcv.ProgressBar(len(dataset))
     # import pdb;pdb.set_trace()
     for i, data in enumerate(data_loader):
         if ~(data['gt_labels_3d'].data[0][0] != -1).any():
@@ -231,8 +231,8 @@ def main():
         pts_filename = osp.basename(pts_filename)
         pts_filename = pts_filename.replace('__LIDAR_TOP__', '_').split('.')[0]
         # import pdb;pdb.set_trace()
-        # if pts_filename not in CANDIDATE:
-        #     continue
+        if pts_filename not in CANDIDATE:
+            continue
 
         with torch.no_grad():
             result = model(return_loss=False, rescale=True, **data)

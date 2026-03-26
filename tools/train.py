@@ -29,6 +29,14 @@ from mmseg import __version__ as mmseg_version
 
 from mmcv.utils import TORCH_VERSION, digit_version
 
+# [Fix] 將多進程啟動模式從 'spawn' 切換為 'fork'
+# 解決問題：
+# 1. 徹底避開 "TypeError: cannot pickle 'dict_keys' object" 報錯。
+# 2. 原因：'spawn' 模式需要透過 pickle 序列化 Dataset 物件來傳遞資料，而 dict_keys 不支援序列化。
+# 3. 原理：'fork' 模式直接複製主進程的記憶體映像（Memory Snapshot），子進程不需經過 pickle 即可存取 Dataset，
+#    這能讓 workers_per_gpu 設為大於 0 的數值，大幅提升 RTX 4090 的訓練效率。
+import multiprocessing
+multiprocessing.set_start_method('fork', force=True)
 
 def parse_args():
     parser = argparse.ArgumentParser(description='Train a detector')

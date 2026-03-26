@@ -88,67 +88,72 @@ class BaseTransform(BaseModule):
         return frustum
     @force_fp32()
     def get_geometry_v1(
-        self,
-        fH,
-        fW,
-        rots,
-        trans,
-        intrins,
-        post_rots,
-        post_trans,
-        lidar2ego_rots,
-        lidar2ego_trans,
-        img_metas,
-        **kwargs,
-    ):
-        B, N, _ = trans.shape
-        device = trans.device
-        if self.frustum == None:
-            self.frustum = self.create_frustum(fH,fW,img_metas)
-            self.frustum = self.frustum.to(device)
-            # self.D = self.frustum.shape[0]
-        
-        # undo post-transformation
-        # B x N x D x H x W x 3
-        points = self.frustum - post_trans.view(B, N, 1, 1, 1, 3)
-        points = (
-            torch.inverse(post_rots)
-            .view(B, N, 1, 1, 1, 3, 3)
-            .matmul(points.unsqueeze(-1))
-        )
-        # cam_to_ego
-        points = torch.cat(
-            (
-                points[:, :, :, :, :, :2] * points[:, :, :, :, :, 2:3],
-                points[:, :, :, :, :, 2:3],
-            ),
-            5,
-        )
-        combine = rots.matmul(torch.inverse(intrins))
-        points = combine.view(B, N, 1, 1, 1, 3, 3).matmul(points).squeeze(-1)
-        points += trans.view(B, N, 1, 1, 1, 3)
-        # ego_to_lidar
-        points -= lidar2ego_trans.view(B, 1, 1, 1, 1, 3)
-        points = (
-            torch.inverse(lidar2ego_rots)
-            .view(B, 1, 1, 1, 1, 3, 3)
-            .matmul(points.unsqueeze(-1))
-            .squeeze(-1)
-        )
-
-        if "extra_rots" in kwargs:
-            extra_rots = kwargs["extra_rots"]
+            self,
+            fH,
+            fW,
+            rots,
+            trans,
+            intrins,
+            post_rots,
+            post_trans,
+            lidar2ego_rots,
+            lidar2ego_trans,
+            img_metas,
+            **kwargs,
+        ):
+            B, N, _ = trans.shape
+            device = trans.device
+            if self.frustum == None:
+                self.frustum = self.create_frustum(fH,fW,img_metas)
+                self.frustum = self.frustum.to(device)
+                # self.D = self.frustum.shape[0]
+            
+            # undo post-transformation
+            # B x N x D x H x W x 3
+            points = self.frustum - post_trans.view(B, N, 1, 1, 1, 3)
             points = (
-                extra_rots.view(B, 1, 1, 1, 1, 3, 3)
-                .repeat(1, N, 1, 1, 1, 1, 1)
+                # [Fix 1] 丟回 CPU 算 inverse，算完丟回原 GPU 設備，再轉回原精度
+                torch.inverse(post_rots.cpu().float()).to(device).to(post_rots.dtype)
+                .view(B, N, 1, 1, 1, 3, 3)
+                .matmul(points.unsqueeze(-1))
+            )
+            # cam_to_ego
+            points = torch.cat(
+                (
+                    points[:, :, :, :, :, :2] * points[:, :, :, :, :, 2:3],
+                    points[:, :, :, :, :, 2:3],
+                ),
+                5,
+            )
+            
+            # [Fix 2] 丟回 CPU 算 inverse，算完丟回原 GPU 設備，再轉回原精度
+            combine = rots.matmul(torch.inverse(intrins.cpu().float()).to(device).to(intrins.dtype))
+            
+            points = combine.view(B, N, 1, 1, 1, 3, 3).matmul(points).squeeze(-1)
+            points += trans.view(B, N, 1, 1, 1, 3)
+            # ego_to_lidar
+            points -= lidar2ego_trans.view(B, 1, 1, 1, 1, 3)
+            points = (
+                # [Fix 3] 丟回 CPU 算 inverse，算完丟回原 GPU 設備，再轉回原精度
+                torch.inverse(lidar2ego_rots.cpu().float()).to(device).to(lidar2ego_rots.dtype)
+                .view(B, 1, 1, 1, 1, 3, 3)
                 .matmul(points.unsqueeze(-1))
                 .squeeze(-1)
             )
-        if "extra_trans" in kwargs:
-            extra_trans = kwargs["extra_trans"]
-            points += extra_trans.view(B, 1, 1, 1, 1, 3).repeat(1, N, 1, 1, 1, 1)
 
-        return points
+            if "extra_rots" in kwargs:
+                extra_rots = kwargs["extra_rots"]
+                points = (
+                    extra_rots.view(B, 1, 1, 1, 1, 3, 3)
+                    .repeat(1, N, 1, 1, 1, 1, 1)
+                    .matmul(points.unsqueeze(-1))
+                    .squeeze(-1)
+                )
+            if "extra_trans" in kwargs:
+                extra_trans = kwargs["extra_trans"]
+                points += extra_trans.view(B, 1, 1, 1, 1, 3).repeat(1, N, 1, 1, 1, 1)
+
+            return points
 
     @force_fp32()
     def get_geometry(

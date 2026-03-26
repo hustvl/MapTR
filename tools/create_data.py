@@ -3,6 +3,13 @@
 # ---------------------------------------------
 #  Modified by Zhiqi Li
 # ---------------------------------------------
+
+# numba 太舊了，會有 np.long 的問題，暫時先這樣解決
+import numpy as np
+if not hasattr(np, "long"):
+    np.long = np.int_
+    
+    
 from data_converter.create_gt_database import create_groundtruth_database
 from data_converter import nuscenes_converter as nuscenes_converter
 from data_converter import lyft_converter as lyft_converter
