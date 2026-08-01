@@ -21,6 +21,7 @@ from nuscenes.eval.common.utils import quaternion_yaw, Quaternion
 from shapely import affinity, ops
 from shapely.geometry import LineString, box, MultiPolygon, MultiLineString
 from mmdet.datasets.pipelines import to_tensor
+from .map_utils.dense_graph_targets import DensePointGridSpec, build_dense_point_targets
 import json
 
 
@@ -915,7 +916,8 @@ class CustomNuScenesLocalMapDataset(CustomNuScenesDataset):
                  map_classes=None,
                  noise='None',
                  noise_std=0,
-                 *args, 
+                 dense_point_target=None,
+                 *args,
                  **kwargs):
         super().__init__(*args, **kwargs)
         self.map_ann_file = map_ann_file
@@ -940,6 +942,48 @@ class CustomNuScenesLocalMapDataset(CustomNuScenesDataset):
         self.is_vis_on_test = False
         self.noise = noise
         self.noise_std = noise_std
+        self.dense_point_target_spec = self._build_dense_point_target_spec(
+            dense_point_target)
+
+    def _build_dense_point_target_spec(self, dense_point_target):
+        """Build optional fixed-grid supervision parameters for dense point heads."""
+        if dense_point_target is None or not dense_point_target.get('enabled', False):
+            return None
+        height = int(dense_point_target.get('height', self.bev_size[0]))
+        width = int(dense_point_target.get('width', self.bev_size[1]))
+        return DensePointGridSpec(
+            pc_range=tuple(self.pc_range),
+            height=height,
+            width=width,
+            num_classes=int(dense_point_target.get('num_classes', self.NUM_MAPCLASSES)),
+            sample_interval=float(dense_point_target.get('sample_interval', 0.75)),
+            gaussian_sigma=float(dense_point_target.get('gaussian_sigma', 1.0)),
+            gaussian_radius=int(dense_point_target.get('gaussian_radius', 3)),
+        )
+
+    def _attach_dense_point_targets(self, example, line_instances, labels):
+        """Attach fixed-shape dense targets without changing legacy MapTR GT."""
+        if self.dense_point_target_spec is None:
+            return
+        targets = build_dense_point_targets(
+            line_instances, labels, self.dense_point_target_spec)
+        example['gt_dense_point_heatmap'] = DC(
+            to_tensor(targets['heatmap']), stack=True)
+        example['gt_dense_point_offset'] = DC(
+            to_tensor(targets['offset']), stack=True)
+        example['gt_dense_point_tangent'] = DC(
+            to_tensor(targets['tangent']), stack=True)
+        example['gt_dense_point_tangent_validity'] = DC(
+            to_tensor(targets['tangent_validity']), stack=True)
+        example['gt_dense_point_regression_mask'] = DC(
+            to_tensor(targets['regression_mask']), stack=True)
+        example['gt_dense_point_collision_mask'] = DC(
+            to_tensor(targets['collision_mask']).unsqueeze(0), stack=True)
+        example['gt_dense_point_stats'] = DC(targets['stats'], cpu_only=True)
+        # Variable-length tables are connector supervision, not detector tensors.
+        example['gt_dense_graph_points'] = DC(targets['points'], cpu_only=True)
+        example['gt_dense_graph_edges'] = DC(targets['edges'], cpu_only=True)
+
     @classmethod
     def get_map_classes(cls, map_classes=None):
         """Get class names of current dataset.
@@ -1013,6 +1057,9 @@ class CustomNuScenesLocalMapDataset(CustomNuScenesDataset):
                 gt_vecs_pts_loc = gt_vecs_pts_loc
         example['gt_labels_3d'] = DC(gt_vecs_label, cpu_only=False)
         example['gt_bboxes_3d'] = DC(gt_vecs_pts_loc, cpu_only=True)
+        if isinstance(gt_vecs_pts_loc, LiDARInstanceLines):
+            self._attach_dense_point_targets(
+                example, gt_vecs_pts_loc.instance_list, anns_results['gt_vecs_label'])
         return example
 
     def prepare_train_data(self, index):

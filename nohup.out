@@ -1,0 +1,1283 @@
+构建 nuScenes 索引 ...
+加载 MapTR 结果: my_results.json
+处理场景:   0%|          | 0/850 [00:00<?, ?it/s]处理场景:   0%|          | 3/850 [00:01<05:49,  2.43it/s]处理场景:   1%|▏         | 12/850 [00:05<06:52,  2.03it/s]处理场景:   2%|▏         | 13/850 [00:09<12:28,  1.12it/s]处理场景:   2%|▏         | 14/850 [00:12<15:12,  1.09s/it]处理场景:   2%|▏         | 15/850 [00:14<18:04,  1.30s/it]处理场景:   2%|▏         | 16/850 [00:17<22:05,  1.59s/it]处理场景:   2%|▏         | 17/850 [00:23<37:22,  2.69s/it]处理场景:   2%|▏         | 18/850 [00:27<39:52,  2.88s/it]处理场景:   4%|▍         | 35/850 [00:38<13:31,  1.00it/s]处理场景:   4%|▍         | 36/850 [00:51<23:40,  1.75s/it]处理场景:   4%|▍         | 37/850 [00:54<25:56,  1.91s/it]处理场景:   4%|▍         | 38/850 [01:02<34:17,  2.53s/it]处理场景:   9%|▉         | 75/850 [01:10<07:23,  1.75it/s]处理场景:   9%|▉         | 76/850 [01:17<09:53,  1.30it/s]处理场景:   9%|▉         | 77/850 [01:29<16:10,  1.26s/it]处理场景:   9%|▉         | 78/850 [01:31<16:31,  1.28s/it]处理场景:   9%|▉         | 79/850 [01:39<23:39,  1.84s/it]处理场景:   9%|▉         | 80/850 [01:41<23:50,  1.86s/it]处理场景:  10%|▉         | 81/850 [01:54<41:08,  3.21s/it]处理场景:  10%|▉         | 82/850 [02:00<45:42,  3.57s/it]处理场景:  10%|▉         | 83/850 [02:01<40:27,  3.16s/it]处理场景:  10%|▉         | 84/850 [02:04<40:00,  3.13s/it]处理场景:  10%|█         | 85/850 [02:09<46:00,  3.61s/it]处理场景:  10%|█         | 86/850 [02:14<50:07,  3.94s/it]处理场景:  10%|█         | 87/850 [02:20<55:29,  4.36s/it]处理场景:  10%|█         | 88/850 [02:31<1:19:23,  6.25s/it]处理场景:  10%|█         | 89/850 [02:39<1:23:42,  6.60s/it]处理场景:  11%|█         | 90/850 [02:49<1:36:45,  7.64s/it]处理场景:  11%|█         | 91/850 [02:51<1:15:00,  5.93s/it]处理场景:  11%|█         | 92/850 [02:56<1:11:33,  5.66s/it]处理场景:  11%|█         | 93/850 [03:02<1:12:20,  5.73s/it]处理场景:  20%|██        | 172/850 [03:03<02:05,  5.41it/s] 处理场景:  25%|██▌       | 215/850 [03:10<01:49,  5.82it/s]处理场景:  26%|██▌       | 217/850 [03:15<02:28,  4.27it/s]处理场景:  26%|██▌       | 218/850 [03:16<02:38,  3.99it/s]处理场景:  26%|██▌       | 219/850 [03:17<02:57,  3.55it/s]处理场景:  26%|██▌       | 220/850 [03:27<06:48,  1.54it/s]处理场景:  26%|██▌       | 221/850 [03:36<11:14,  1.07s/it]处理场景:  26%|██▌       | 222/850 [03:41<13:35,  1.30s/it]处理场景:  26%|██▌       | 223/850 [03:45<16:09,  1.55s/it]处理场景:  26%|██▋       | 224/850 [03:51<21:22,  2.05s/it]处理场景:  26%|██▋       | 225/850 [03:54<23:13,  2.23s/it]处理场景:  30%|███       | 258/850 [03:56<03:20,  2.96it/s]处理场景:  30%|███       | 259/850 [03:57<03:47,  2.59it/s]处理场景:  31%|███       | 260/850 [03:59<04:13,  2.33it/s]处理场景:  31%|███       | 261/850 [04:03<06:33,  1.50it/s]处理场景:  31%|███       | 262/850 [04:04<06:48,  1.44it/s]处理场景:  31%|███       | 263/850 [04:08<10:49,  1.11s/it]处理场景:  31%|███       | 264/850 [04:10<11:33,  1.18s/it]处理场景:  48%|████▊     | 410/850 [04:25<01:03,  6.93it/s]处理场景:  48%|████▊     | 411/850 [04:40<02:02,  3.60it/s]处理场景:  48%|████▊     | 412/850 [04:47<02:38,  2.76it/s]处理场景:  49%|████▊     | 413/850 [04:54<03:31,  2.06it/s]处理场景:  49%|████▊     | 414/850 [04:58<04:11,  1.73it/s]处理场景:  49%|████▉     | 415/850 [05:02<05:13,  1.39it/s]处理场景:  51%|█████▏    | 437/850 [05:05<02:43,  2.52it/s]处理场景:  52%|█████▏    | 438/850 [05:06<03:01,  2.28it/s]处理场景:  52%|█████▏    | 439/850 [05:08<03:23,  2.02it/s]处理场景:  52%|█████▏    | 440/850 [05:12<04:44,  1.44it/s]处理场景:  52%|█████▏    | 441/850 [05:14<05:31,  1.23it/s]处理场景:  52%|█████▏    | 442/850 [05:16<06:15,  1.09it/s]处理场景:  52%|█████▏    | 443/850 [05:19<08:23,  1.24s/it]处理场景:  52%|█████▏    | 444/850 [05:26<14:45,  2.18s/it]处理场景:  52%|█████▏    | 445/850 [05:28<13:54,  2.06s/it]处理场景:  52%|█████▏    | 446/850 [05:29<12:48,  1.90s/it]处理场景:  53%|█████▎    | 447/850 [05:35<19:18,  2.87s/it]处理场景:  53%|█████▎    | 448/850 [05:38<17:51,  2.67s/it]处理场景:  53%|█████▎    | 449/850 [05:40<17:32,  2.63s/it]处理场景:  53%|█████▎    | 450/850 [05:43<18:39,  2.80s/it]处理场景:  57%|█████▋    | 482/850 [05:52<02:50,  2.16it/s]处理场景:  57%|█████▋    | 483/850 [05:56<03:41,  1.66it/s]处理场景:  57%|█████▋    | 484/850 [05:59<04:20,  1.41it/s]处理场景:  57%|█████▋    | 485/850 [06:00<04:47,  1.27it/s]处理场景:  57%|█████▋    | 486/850 [06:03<05:38,  1.08it/s]处理场景:  57%|█████▋    | 487/850 [06:04<06:08,  1.01s/it]处理场景:  57%|█████▋    | 488/850 [06:07<07:48,  1.30s/it]处理场景:  58%|█████▊    | 489/850 [06:09<07:35,  1.26s/it]处理场景:  58%|█████▊    | 490/850 [06:09<06:33,  1.09s/it]处理场景:  58%|█████▊    | 491/850 [06:12<08:57,  1.50s/it]处理场景:  58%|█████▊    | 492/850 [06:23<23:13,  3.89s/it]处理场景:  58%|█████▊    | 493/850 [06:27<22:26,  3.77s/it]处理场景:  70%|███████   | 599/850 [06:27<00:25,  9.91it/s]处理场景:  71%|███████   | 605/850 [06:34<00:42,  5.74it/s]处理场景:  71%|███████   | 605/850 [06:50<00:42,  5.74it/s]处理场景:  72%|███████▏  | 608/850 [06:51<01:46,  2.27it/s]处理场景:  72%|███████▏  | 615/850 [06:52<01:35,  2.46it/s]处理场景:  72%|███████▏  | 615/850 [07:10<01:35,  2.46it/s]处理场景:  73%|███████▎  | 618/850 [07:13<03:35,  1.08it/s]处理场景:  73%|███████▎  | 619/850 [07:20<04:27,  1.16s/it]处理场景:  73%|███████▎  | 619/850 [07:40<04:27,  1.16s/it]处理场景:  73%|███████▎  | 621/850 [07:46<08:38,  2.27s/it]处理场景:  73%|███████▎  | 622/850 [07:57<10:51,  2.86s/it]处理场景:  81%|████████▏ | 691/850 [08:05<01:17,  2.05it/s]处理场景:  81%|████████▏ | 691/850 [08:20<01:17,  2.05it/s]处理场景:  82%|████████▏ | 693/850 [08:24<02:06,  1.24it/s]处理场景:  82%|████████▏ | 694/850 [08:26<02:08,  1.21it/s]处理场景:  82%|████████▏ | 696/850 [08:35<02:43,  1.06s/it]处理场景:  82%|████████▏ | 697/850 [08:43<03:26,  1.35s/it]处理场景:  82%|████████▏ | 698/850 [09:00<05:46,  2.28s/it]处理场景:  82%|████████▏ | 699/850 [09:13<07:57,  3.16s/it]处理场景:  82%|████████▏ | 700/850 [09:17<08:02,  3.22s/it]处理场景:  82%|████████▏ | 701/850 [09:20<07:54,  3.19s/it]处理场景:  83%|████████▎ | 702/850 [09:26<08:54,  3.61s/it]处理场景:  83%|████████▎ | 703/850 [09:29<08:35,  3.51s/it]处理场景:  83%|████████▎ | 704/850 [09:31<07:45,  3.19s/it]处理场景:  83%|████████▎ | 705/850 [09:34<07:30,  3.11s/it]处理场景:  83%|████████▎ | 706/850 [09:36<06:39,  2.78s/it]处理场景:  83%|████████▎ | 707/850 [09:37<05:53,  2.47s/it]处理场景:  83%|████████▎ | 708/850 [09:41<06:27,  2.73s/it]处理场景:  83%|████████▎ | 709/850 [09:44<06:51,  2.92s/it]处理场景:  84%|████████▎ | 710/850 [09:47<06:37,  2.84s/it]处理场景:  84%|████████▎ | 711/850 [09:48<05:19,  2.30s/it]处理场景:  84%|████████▍ | 712/850 [09:50<05:11,  2.26s/it]处理场景:  84%|████████▍ | 713/850 [09:52<05:05,  2.23s/it]处理场景:  84%|████████▍ | 714/850 [09:54<05:13,  2.31s/it]处理场景:  84%|████████▍ | 715/850 [09:56<04:34,  2.03s/it]处理场景:  84%|████████▍ | 716/850 [09:59<05:01,  2.25s/it]处理场景:  84%|████████▍ | 717/850 [10:00<04:41,  2.12s/it]处理场景:  86%|████████▌ | 730/850 [10:06<01:24,  1.43it/s]处理场景:  86%|████████▌ | 731/850 [10:10<01:58,  1.00it/s]处理场景:  86%|████████▌ | 732/850 [10:12<02:04,  1.06s/it]处理场景:  86%|████████▌ | 733/850 [10:17<03:01,  1.55s/it]处理场景:  86%|████████▋ | 734/850 [10:18<02:56,  1.52s/it]处理场景:  86%|████████▋ | 735/850 [10:19<02:49,  1.48s/it]处理场景:  87%|████████▋ | 736/850 [10:22<03:14,  1.71s/it]处理场景:  87%|████████▋ | 737/850 [10:26<04:06,  2.18s/it]处理场景:  94%|█████████▍| 800/850 [10:26<00:05,  8.77it/s]处理场景:  94%|█████████▍| 803/850 [10:36<00:14,  3.33it/s]处理场景:  95%|█████████▍| 805/850 [10:41<00:19,  2.34it/s]处理场景:  95%|█████████▍| 807/850 [10:49<00:29,  1.47it/s]处理场景:  95%|█████████▌| 808/850 [10:51<00:30,  1.39it/s]处理场景:  95%|█████████▌| 809/850 [10:52<00:30,  1.32it/s]处理场景:  95%|█████████▌| 810/850 [10:58<00:48,  1.22s/it]处理场景:  95%|█████████▌| 811/850 [11:04<01:07,  1.73s/it]处理场景:  96%|█████████▌| 812/850 [11:09<01:22,  2.17s/it]处理场景:  96%|█████████▌| 813/850 [11:13<01:29,  2.42s/it]处理场景:  96%|█████████▌| 814/850 [11:14<01:20,  2.24s/it]处理场景: 100%|██████████| 850/850 [11:14<00:00,  1.26it/s]
+
+写入 GeoJSON: global_map.geojson
+ 正在计算地图边界并动态调整画布...
+ 巨幅超高清可视化已保存: global_map.png
+
+=======================================================
+  总帧数        : 34149
+  无预测        : 28130
+  低分过滤      : 241675
+  最终长连线数  : 3459
+  平均观测数    : 14.03
+=======================================================
+2026-08-01 14:02:48,713 - mmdet - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: linux
+Python: 3.8.20 (default, Oct  3 2024, 15:24:27) [GCC 11.2.0]
+CUDA available: True
+GPU 0,1,2,3,4,5: Tesla V100-PCIE-16GB
+CUDA_HOME: /usr/local/cuda
+NVCC: Build cuda_12.9.r12.9/compiler.36037853_0
+GCC: gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+PyTorch: 1.9.1+cu111
+PyTorch compiling details: PyTorch built with:
+  - GCC 7.3
+  - C++ Version: 201402
+  - Intel(R) Math Kernel Library Version 2020.0.0 Product Build 20191122 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.1.2 (Git Hash 98be7e8afa711dc9b66c8ff3504129cb82013cdb)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.1
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86
+  - CuDNN 8.0.5
+  - Magma 2.5.2
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.1, CUDNN_VERSION=8.0.5, CXX_COMPILER=/opt/rh/devtoolset-7/root/usr/bin/c++, CXX_FLAGS= -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-sign-compare -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-result -Wno-unused-local-typedefs -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.9.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, 
+
+TorchVision: 0.10.1+cu111
+OpenCV: 4.8.0
+MMCV: 1.4.0
+MMCV Compiler: GCC 12.3
+MMCV CUDA Compiler: 12.9
+MMDetection: 2.14.0
+MMSegmentation: 0.14.1
+MMDetection3D: 0.17.2+a6872d8
+------------------------------------------------------------
+
+2026-08-01 14:02:49,973 - mmdet - INFO - Distributed training: False
+2026-08-01 14:02:51,319 - mmdet - INFO - Config:
+point_cloud_range = [-15.0, -30.0, -2.0, 15.0, 30.0, 2.0]
+class_names = [
+    'car', 'truck', 'construction_vehicle', 'bus', 'trailer', 'barrier',
+    'motorcycle', 'bicycle', 'pedestrian', 'traffic_cone'
+]
+dataset_type = 'CustomNuScenesLocalMapDataset'
+data_root = 'data/nuscenes/'
+input_modality = dict(
+    use_lidar=False,
+    use_camera=True,
+    use_radar=False,
+    use_map=False,
+    use_external=True)
+file_client_args = dict(backend='disk')
+train_pipeline = [
+    dict(type='LoadMultiViewImageFromFiles', to_float32=True),
+    dict(type='PhotoMetricDistortionMultiViewImage'),
+    dict(
+        type='LoadAnnotations3D',
+        with_bbox_3d=True,
+        with_label_3d=True,
+        with_attr_label=False),
+    dict(
+        type='ObjectRangeFilter',
+        point_cloud_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0]),
+    dict(
+        type='ObjectNameFilter',
+        classes=[
+            'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+            'barrier', 'motorcycle', 'bicycle', 'pedestrian', 'traffic_cone'
+        ]),
+    dict(
+        type='NormalizeMultiviewImage',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='RandomScaleImageMultiViewImage', scales=[0.5]),
+    dict(type='PadMultiViewImage', size_divisor=32),
+    dict(
+        type='DefaultFormatBundle3D',
+        class_names=[
+            'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+            'barrier', 'motorcycle', 'bicycle', 'pedestrian', 'traffic_cone'
+        ]),
+    dict(type='CustomCollect3D', keys=['gt_bboxes_3d', 'gt_labels_3d', 'img'])
+]
+test_pipeline = [
+    dict(type='LoadMultiViewImageFromFiles', to_float32=True),
+    dict(
+        type='NormalizeMultiviewImage',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(
+        type='MultiScaleFlipAug3D',
+        img_scale=(1600, 900),
+        pts_scale_ratio=1,
+        flip=False,
+        transforms=[
+            dict(type='RandomScaleImageMultiViewImage', scales=[0.5]),
+            dict(type='PadMultiViewImage', size_divisor=32),
+            dict(
+                type='DefaultFormatBundle3D',
+                class_names=[
+                    'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+                    'barrier', 'motorcycle', 'bicycle', 'pedestrian',
+                    'traffic_cone'
+                ],
+                with_label=False),
+            dict(type='CustomCollect3D', keys=['img'])
+        ])
+]
+eval_pipeline = [
+    dict(
+        type='LoadPointsFromFile',
+        coord_type='LIDAR',
+        load_dim=5,
+        use_dim=5,
+        file_client_args=dict(backend='disk')),
+    dict(
+        type='LoadPointsFromMultiSweeps',
+        sweeps_num=10,
+        file_client_args=dict(backend='disk')),
+    dict(
+        type='DefaultFormatBundle3D',
+        class_names=[
+            'car', 'truck', 'trailer', 'bus', 'construction_vehicle',
+            'bicycle', 'motorcycle', 'pedestrian', 'traffic_cone', 'barrier'
+        ],
+        with_label=False),
+    dict(type='Collect3D', keys=['points'])
+]
+data = dict(
+    samples_per_gpu=2,
+    workers_per_gpu=4,
+    train=dict(
+        type='CustomNuScenesLocalMapDataset',
+        data_root='data/nuscenes/',
+        ann_file='data/nuscenes/nuscenes_infos_temporal_train.pkl',
+        pipeline=[
+            dict(type='LoadMultiViewImageFromFiles', to_float32=True),
+            dict(type='PhotoMetricDistortionMultiViewImage'),
+            dict(
+                type='LoadAnnotations3D',
+                with_bbox_3d=True,
+                with_label_3d=True,
+                with_attr_label=False),
+            dict(
+                type='ObjectRangeFilter',
+                point_cloud_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0]),
+            dict(
+                type='ObjectNameFilter',
+                classes=[
+                    'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+                    'barrier', 'motorcycle', 'bicycle', 'pedestrian',
+                    'traffic_cone'
+                ]),
+            dict(
+                type='NormalizeMultiviewImage',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='RandomScaleImageMultiViewImage', scales=[0.5]),
+            dict(type='PadMultiViewImage', size_divisor=32),
+            dict(
+                type='DefaultFormatBundle3D',
+                class_names=[
+                    'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+                    'barrier', 'motorcycle', 'bicycle', 'pedestrian',
+                    'traffic_cone'
+                ]),
+            dict(
+                type='CustomCollect3D',
+                keys=['gt_bboxes_3d', 'gt_labels_3d', 'img'])
+        ],
+        classes=[
+            'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+            'barrier', 'motorcycle', 'bicycle', 'pedestrian', 'traffic_cone'
+        ],
+        modality=dict(
+            use_lidar=False,
+            use_camera=True,
+            use_radar=False,
+            use_map=False,
+            use_external=True),
+        test_mode=False,
+        box_type_3d='LiDAR',
+        use_valid_flag=True,
+        bev_size=(200, 100),
+        pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+        fixed_ptsnum_per_line=20,
+        eval_use_same_gt_sample_num_flag=True,
+        padding_value=-10000,
+        map_classes=['divider', 'ped_crossing', 'boundary'],
+        queue_length=1,
+        dense_point_target=dict(
+            enabled=True,
+            height=200,
+            width=100,
+            num_classes=3,
+            sample_interval=0.75,
+            gaussian_sigma=1.0,
+            gaussian_radius=3)),
+    val=dict(
+        type='CustomNuScenesLocalMapDataset',
+        ann_file='data/nuscenes/nuscenes_infos_temporal_val.pkl',
+        pipeline=[
+            dict(type='LoadMultiViewImageFromFiles', to_float32=True),
+            dict(
+                type='NormalizeMultiviewImage',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(
+                type='MultiScaleFlipAug3D',
+                img_scale=(1600, 900),
+                pts_scale_ratio=1,
+                flip=False,
+                transforms=[
+                    dict(type='RandomScaleImageMultiViewImage', scales=[0.5]),
+                    dict(type='PadMultiViewImage', size_divisor=32),
+                    dict(
+                        type='DefaultFormatBundle3D',
+                        class_names=[
+                            'car', 'truck', 'construction_vehicle', 'bus',
+                            'trailer', 'barrier', 'motorcycle', 'bicycle',
+                            'pedestrian', 'traffic_cone'
+                        ],
+                        with_label=False),
+                    dict(type='CustomCollect3D', keys=['img'])
+                ])
+        ],
+        classes=[
+            'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+            'barrier', 'motorcycle', 'bicycle', 'pedestrian', 'traffic_cone'
+        ],
+        modality=dict(
+            use_lidar=False,
+            use_camera=True,
+            use_radar=False,
+            use_map=False,
+            use_external=True),
+        test_mode=True,
+        box_type_3d='LiDAR',
+        data_root='data/nuscenes/',
+        map_ann_file='data/nuscenes/nuscenes_map_anns_val.json',
+        bev_size=(200, 100),
+        pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+        fixed_ptsnum_per_line=20,
+        eval_use_same_gt_sample_num_flag=True,
+        padding_value=-10000,
+        map_classes=['divider', 'ped_crossing', 'boundary'],
+        samples_per_gpu=1),
+    test=dict(
+        type='CustomNuScenesLocalMapDataset',
+        data_root='data/nuscenes/',
+        ann_file='data/nuscenes/nuscenes_infos_temporal_val.pkl',
+        pipeline=[
+            dict(type='LoadMultiViewImageFromFiles', to_float32=True),
+            dict(
+                type='NormalizeMultiviewImage',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(
+                type='MultiScaleFlipAug3D',
+                img_scale=(1600, 900),
+                pts_scale_ratio=1,
+                flip=False,
+                transforms=[
+                    dict(type='RandomScaleImageMultiViewImage', scales=[0.5]),
+                    dict(type='PadMultiViewImage', size_divisor=32),
+                    dict(
+                        type='DefaultFormatBundle3D',
+                        class_names=[
+                            'car', 'truck', 'construction_vehicle', 'bus',
+                            'trailer', 'barrier', 'motorcycle', 'bicycle',
+                            'pedestrian', 'traffic_cone'
+                        ],
+                        with_label=False),
+                    dict(type='CustomCollect3D', keys=['img'])
+                ])
+        ],
+        classes=[
+            'car', 'truck', 'construction_vehicle', 'bus', 'trailer',
+            'barrier', 'motorcycle', 'bicycle', 'pedestrian', 'traffic_cone'
+        ],
+        modality=dict(
+            use_lidar=False,
+            use_camera=True,
+            use_radar=False,
+            use_map=False,
+            use_external=True),
+        test_mode=True,
+        box_type_3d='LiDAR',
+        map_ann_file='data/nuscenes/nuscenes_map_anns_val.json',
+        bev_size=(200, 100),
+        pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+        fixed_ptsnum_per_line=20,
+        eval_use_same_gt_sample_num_flag=True,
+        padding_value=-10000,
+        map_classes=['divider', 'ped_crossing', 'boundary']),
+    shuffler_sampler=dict(type='DistributedGroupSampler'),
+    nonshuffler_sampler=dict(type='DistributedSampler'))
+evaluation = dict(
+    interval=4,
+    pipeline=[
+        dict(type='LoadMultiViewImageFromFiles', to_float32=True),
+        dict(
+            type='NormalizeMultiviewImage',
+            mean=[123.675, 116.28, 103.53],
+            std=[58.395, 57.12, 57.375],
+            to_rgb=True),
+        dict(
+            type='MultiScaleFlipAug3D',
+            img_scale=(1600, 900),
+            pts_scale_ratio=1,
+            flip=False,
+            transforms=[
+                dict(type='RandomScaleImageMultiViewImage', scales=[0.5]),
+                dict(type='PadMultiViewImage', size_divisor=32),
+                dict(
+                    type='DefaultFormatBundle3D',
+                    class_names=[
+                        'car', 'truck', 'construction_vehicle', 'bus',
+                        'trailer', 'barrier', 'motorcycle', 'bicycle',
+                        'pedestrian', 'traffic_cone'
+                    ],
+                    with_label=False),
+                dict(type='CustomCollect3D', keys=['img'])
+            ])
+    ],
+    metric='chamfer')
+checkpoint_config = dict(interval=4, max_keep_ckpts=3)
+log_config = dict(
+    interval=50,
+    hooks=[dict(type='TextLoggerHook'),
+           dict(type='TensorboardLoggerHook')])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+work_dir = 'work_dirs/dense_points_full_train_bs4'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+plugin = True
+plugin_dir = 'projects/mmdet3d_plugin/'
+voxel_size = [0.15, 0.15, 4]
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+map_classes = ['divider', 'ped_crossing', 'boundary']
+fixed_ptsnum_per_gt_line = 20
+fixed_ptsnum_per_pred_line = 20
+eval_use_same_gt_sample_num_flag = True
+num_map_classes = 3
+_dim_ = 256
+_pos_dim_ = 128
+_ffn_dim_ = 512
+_num_levels_ = 1
+bev_h_ = 200
+bev_w_ = 100
+queue_length = 1
+dense_point_target = dict(
+    enabled=True,
+    height=200,
+    width=100,
+    num_classes=3,
+    sample_interval=0.75,
+    gaussian_sigma=1.0,
+    gaussian_radius=3)
+offline_feature_atlas = dict(
+    resolution_m=0.3,
+    margin_m=6.0,
+    storage_dtype='float16',
+    center_weight_floor=0.1,
+    center_weight_power=2.0,
+    tile_halo_m=6.0,
+    core_coverage_threshold=0.3,
+    output_score_threshold=0.3)
+model = dict(
+    type='MapTR',
+    use_grid_mask=True,
+    video_test_mode=False,
+    pretrained=dict(img='ckpts/resnet50-19c8e357.pth'),
+    img_backbone=dict(
+        type='ResNet',
+        depth=50,
+        num_stages=4,
+        out_indices=(3, ),
+        frozen_stages=1,
+        norm_cfg=dict(type='BN', requires_grad=False),
+        norm_eval=True,
+        style='pytorch'),
+    img_neck=dict(
+        type='FPN',
+        in_channels=[2048],
+        out_channels=256,
+        start_level=0,
+        add_extra_convs='on_output',
+        num_outs=1,
+        relu_before_extra_convs=True),
+    pts_bbox_head=dict(
+        type='DensePointHead',
+        bev_h=200,
+        bev_w=100,
+        num_query=900,
+        num_vec=50,
+        num_pts_per_vec=20,
+        num_pts_per_gt_vec=20,
+        dir_interval=1,
+        query_embed_type='instance_pts',
+        transform_method='minmax',
+        gt_shift_pts_pattern='v2',
+        num_classes=3,
+        in_channels=256,
+        sync_cls_avg_factor=True,
+        with_box_refine=True,
+        as_two_stage=False,
+        code_size=2,
+        code_weights=[1.0, 1.0, 1.0, 1.0],
+        transformer=dict(
+            type='MapTRPerceptionTransformer',
+            rotate_prev_bev=True,
+            use_shift=True,
+            use_can_bus=True,
+            embed_dims=256,
+            encoder=dict(
+                type='BEVFormerEncoder',
+                num_layers=1,
+                pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+                num_points_in_pillar=4,
+                return_intermediate=False,
+                transformerlayers=dict(
+                    type='BEVFormerLayer',
+                    attn_cfgs=[
+                        dict(
+                            type='TemporalSelfAttention',
+                            embed_dims=256,
+                            num_levels=1),
+                        dict(
+                            type='GeometrySptialCrossAttention',
+                            pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+                            attention=dict(
+                                type='GeometryKernelAttention',
+                                embed_dims=256,
+                                num_heads=4,
+                                dilation=1,
+                                kernel_size=(3, 5),
+                                num_levels=1),
+                            embed_dims=256)
+                    ],
+                    feedforward_channels=512,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'cross_attn', 'norm',
+                                     'ffn', 'norm'))),
+            decoder=dict(
+                type='MapTRDecoder',
+                num_layers=6,
+                return_intermediate=True,
+                transformerlayers=dict(
+                    type='DetrTransformerDecoderLayer',
+                    attn_cfgs=[
+                        dict(
+                            type='MultiheadAttention',
+                            embed_dims=256,
+                            num_heads=8,
+                            dropout=0.1),
+                        dict(
+                            type='CustomMSDeformableAttention',
+                            embed_dims=256,
+                            num_levels=1)
+                    ],
+                    feedforward_channels=512,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'cross_attn', 'norm',
+                                     'ffn', 'norm')))),
+        bbox_coder=dict(
+            type='MapTRNMSFreeCoder',
+            post_center_range=[-20, -35, -20, -35, 20, 35, 20, 35],
+            pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+            max_num=50,
+            voxel_size=[0.15, 0.15, 4],
+            num_classes=3),
+        positional_encoding=dict(
+            type='LearnedPositionalEncoding',
+            num_feats=128,
+            row_num_embed=200,
+            col_num_embed=100),
+        loss_cls=dict(
+            type='FocalLoss',
+            use_sigmoid=True,
+            gamma=2.0,
+            alpha=0.25,
+            loss_weight=2.0),
+        loss_bbox=dict(type='L1Loss', loss_weight=0.0),
+        loss_iou=dict(type='GIoULoss', loss_weight=0.0),
+        loss_pts=dict(type='PtsL1Loss', loss_weight=5.0),
+        loss_dir=dict(type='PtsDirCosLoss', loss_weight=0.005),
+        feat_channels=128,
+        pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+        heatmap_loss_weight=1.0,
+        offset_loss_weight=1.0,
+        tangent_loss_weight=0.5,
+        validity_loss_weight=0.2,
+        focal_alpha=2.0,
+        focal_beta=4.0),
+    train_cfg=dict(
+        pts=dict(
+            grid_size=[512, 512, 1],
+            voxel_size=[0.15, 0.15, 4],
+            point_cloud_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0],
+            out_size_factor=4,
+            assigner=dict(
+                type='MapTRAssigner',
+                cls_cost=dict(type='FocalLossCost', weight=2.0),
+                reg_cost=dict(
+                    type='BBoxL1Cost', weight=0.0, box_format='xywh'),
+                iou_cost=dict(type='IoUCost', iou_mode='giou', weight=0.0),
+                pts_cost=dict(type='OrderedPtsL1Cost', weight=5),
+                pc_range=[-15.0, -30.0, -2.0, 15.0, 30.0, 2.0]))))
+optimizer = dict(
+    type='AdamW',
+    lr=0.0004,
+    paramwise_cfg=dict(custom_keys=dict(img_backbone=dict(lr_mult=0.1))),
+    weight_decay=0.01)
+optimizer_config = dict(grad_clip=dict(max_norm=35, norm_type=2))
+lr_config = dict(
+    policy='CosineAnnealing',
+    warmup='linear',
+    warmup_iters=500,
+    warmup_ratio=0.3333333333333333,
+    min_lr_ratio=0.001)
+total_epochs = 12
+runner = dict(type='EpochBasedRunner', max_epochs=12)
+fp16 = dict(loss_scale=512.0)
+gpu_ids = range(0, 1)
+
+2026-08-01 14:02:51,320 - mmdet - INFO - Set random seed to 0, deterministic: True
+/home2/lie/xy/MapTR/projects/mmdet3d_plugin/bevformer/modules/custom_base_transformer_layer.py:94: UserWarning: The arguments `feedforward_channels` in BaseTransformerLayer has been deprecated, now you should set `feedforward_channels` and other FFN related arguments to a dict named `ffn_cfgs`. 
+  warnings.warn(
+/home2/lie/xy/MapTR/projects/mmdet3d_plugin/bevformer/modules/custom_base_transformer_layer.py:94: UserWarning: The arguments `ffn_dropout` in BaseTransformerLayer has been deprecated, now you should set `ffn_drop` and other FFN related arguments to a dict named `ffn_cfgs`. 
+  warnings.warn(
+/home2/lie/xy/MapTR/projects/mmdet3d_plugin/bevformer/modules/custom_base_transformer_layer.py:94: UserWarning: The arguments `ffn_num_fcs` in BaseTransformerLayer has been deprecated, now you should set `num_fcs` and other FFN related arguments to a dict named `ffn_cfgs`. 
+  warnings.warn(
+/home2/lie/anaconda3/envs/maptr/lib/python3.8/site-packages/mmcv/cnn/bricks/transformer.py:341: UserWarning: The arguments `feedforward_channels` in BaseTransformerLayer has been deprecated, now you should set `feedforward_channels` and other FFN related arguments to a dict named `ffn_cfgs`. 
+  warnings.warn(
+/home2/lie/anaconda3/envs/maptr/lib/python3.8/site-packages/mmcv/cnn/bricks/transformer.py:341: UserWarning: The arguments `ffn_dropout` in BaseTransformerLayer has been deprecated, now you should set `ffn_drop` and other FFN related arguments to a dict named `ffn_cfgs`. 
+  warnings.warn(
+/home2/lie/anaconda3/envs/maptr/lib/python3.8/site-packages/mmcv/cnn/bricks/transformer.py:341: UserWarning: The arguments `ffn_num_fcs` in BaseTransformerLayer has been deprecated, now you should set `num_fcs` and other FFN related arguments to a dict named `ffn_cfgs`. 
+  warnings.warn(
+/home2/lie/anaconda3/envs/maptr/lib/python3.8/site-packages/mmcv/cnn/bricks/transformer.py:92: UserWarning: The arguments `dropout` in MultiheadAttention has been deprecated, now you can separately set `attn_drop`(float), proj_drop(float), and `dropout_layer`(dict) 
+  warnings.warn('The arguments `dropout` in MultiheadAttention '
+/home2/lie/xy/MapTR/mmdetection3d/mmdet3d/models/detectors/mvx_two_stage.py:87: UserWarning: DeprecationWarning: pretrained is a deprecated                     key, please consider using init_cfg
+  warnings.warn('DeprecationWarning: pretrained is a deprecated \
+2026-08-01 14:02:51,811 - mmdet - INFO - initialize ResNet with init_cfg {'type': 'Pretrained', 'checkpoint': 'ckpts/resnet50-19c8e357.pth'}
+2026-08-01 14:02:51,812 - mmcv - INFO - load model from: ckpts/resnet50-19c8e357.pth
+2026-08-01 14:02:51,812 - mmcv - INFO - load checkpoint from local path: ckpts/resnet50-19c8e357.pth
+2026-08-01 14:02:52,055 - mmcv - WARNING - The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: fc.weight, fc.bias
+
+2026-08-01 14:02:52,084 - mmdet - INFO - initialize FPN with init_cfg {'type': 'Xavier', 'layer': 'Conv2d', 'distribution': 'uniform'}
+2026-08-01 14:02:52,099 - mmdet - INFO - Model:
+MapTR(
+  (pts_bbox_head): DensePointHead(
+    (transformer): MapTRPerceptionTransformer(
+      (encoder): BEVFormerEncoder(
+        (layers): ModuleList(
+          (0): BEVFormerLayer(
+            (attentions): ModuleList(
+              (0): TemporalSelfAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=512, out_features=128, bias=True)
+                (attention_weights): Linear(in_features=512, out_features=64, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+              (1): GeometrySptialCrossAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (attention): GeometryKernelAttention(
+                  (attention_weights): Linear(in_features=256, out_features=60, bias=True)
+                  (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                )
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+        )
+      )
+      (decoder): MapTRDecoder(
+        (layers): ModuleList(
+          (0): DetrTransformerDecoderLayer(
+            (attentions): ModuleList(
+              (0): MultiheadAttention(
+                (attn): MultiheadAttention(
+                  (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+                )
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (dropout_layer): Dropout(p=0.1, inplace=False)
+              )
+              (1): CustomMSDeformableAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=256, out_features=64, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=32, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+          (1): DetrTransformerDecoderLayer(
+            (attentions): ModuleList(
+              (0): MultiheadAttention(
+                (attn): MultiheadAttention(
+                  (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+                )
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (dropout_layer): Dropout(p=0.1, inplace=False)
+              )
+              (1): CustomMSDeformableAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=256, out_features=64, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=32, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+          (2): DetrTransformerDecoderLayer(
+            (attentions): ModuleList(
+              (0): MultiheadAttention(
+                (attn): MultiheadAttention(
+                  (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+                )
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (dropout_layer): Dropout(p=0.1, inplace=False)
+              )
+              (1): CustomMSDeformableAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=256, out_features=64, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=32, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+          (3): DetrTransformerDecoderLayer(
+            (attentions): ModuleList(
+              (0): MultiheadAttention(
+                (attn): MultiheadAttention(
+                  (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+                )
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (dropout_layer): Dropout(p=0.1, inplace=False)
+              )
+              (1): CustomMSDeformableAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=256, out_features=64, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=32, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+          (4): DetrTransformerDecoderLayer(
+            (attentions): ModuleList(
+              (0): MultiheadAttention(
+                (attn): MultiheadAttention(
+                  (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+                )
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (dropout_layer): Dropout(p=0.1, inplace=False)
+              )
+              (1): CustomMSDeformableAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=256, out_features=64, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=32, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+          (5): DetrTransformerDecoderLayer(
+            (attentions): ModuleList(
+              (0): MultiheadAttention(
+                (attn): MultiheadAttention(
+                  (out_proj): NonDynamicallyQuantizableLinear(in_features=256, out_features=256, bias=True)
+                )
+                (proj_drop): Dropout(p=0.0, inplace=False)
+                (dropout_layer): Dropout(p=0.1, inplace=False)
+              )
+              (1): CustomMSDeformableAttention(
+                (dropout): Dropout(p=0.1, inplace=False)
+                (sampling_offsets): Linear(in_features=256, out_features=64, bias=True)
+                (attention_weights): Linear(in_features=256, out_features=32, bias=True)
+                (value_proj): Linear(in_features=256, out_features=256, bias=True)
+                (output_proj): Linear(in_features=256, out_features=256, bias=True)
+              )
+            )
+            (ffns): ModuleList(
+              (0): FFN(
+                (activate): ReLU(inplace=True)
+                (layers): Sequential(
+                  (0): Sequential(
+                    (0): Linear(in_features=256, out_features=512, bias=True)
+                    (1): ReLU(inplace=True)
+                    (2): Dropout(p=0.1, inplace=False)
+                  )
+                  (1): Linear(in_features=512, out_features=256, bias=True)
+                  (2): Dropout(p=0.1, inplace=False)
+                )
+                (dropout_layer): Identity()
+              )
+            )
+            (norms): ModuleList(
+              (0): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (1): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+              (2): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+            )
+          )
+        )
+      )
+      (reference_points): Linear(in_features=256, out_features=2, bias=True)
+      (can_bus_mlp): Sequential(
+        (0): Linear(in_features=18, out_features=128, bias=True)
+        (1): ReLU(inplace=True)
+        (2): Linear(in_features=128, out_features=256, bias=True)
+        (3): ReLU(inplace=True)
+        (norm): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+      )
+    )
+    (positional_encoding): LearnedPositionalEncoding(num_feats=128, row_num_embed=200, col_num_embed=100)
+    (bev_embedding): Embedding(20000, 256)
+    (shared): Sequential(
+      (0): Conv2d(256, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+    (heatmap_head): Conv2d(128, 3, kernel_size=(1, 1), stride=(1, 1))
+    (offset_head): Conv2d(128, 2, kernel_size=(1, 1), stride=(1, 1))
+    (tangent_head): Conv2d(128, 2, kernel_size=(1, 1), stride=(1, 1))
+    (validity_head): Conv2d(128, 1, kernel_size=(1, 1), stride=(1, 1))
+  )
+  (img_backbone): ResNet(
+    (conv1): Conv2d(3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False)
+    (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (relu): ReLU(inplace=True)
+    (maxpool): MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
+    (layer1): ResLayer(
+      (0): Bottleneck(
+        (conv1): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (downsample): Sequential(
+          (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (1): Bottleneck(
+        (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (2): Bottleneck(
+        (conv1): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+    )
+    (layer2): ResLayer(
+      (0): Bottleneck(
+        (conv1): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (downsample): Sequential(
+          (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (1): Bottleneck(
+        (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (2): Bottleneck(
+        (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (3): Bottleneck(
+        (conv1): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+    )
+    (layer3): ResLayer(
+      (0): Bottleneck(
+        (conv1): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (downsample): Sequential(
+          (0): Conv2d(512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (1): Bottleneck(
+        (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (2): Bottleneck(
+        (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (3): Bottleneck(
+        (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (4): Bottleneck(
+        (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (5): Bottleneck(
+        (conv1): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+    )
+    (layer4): ResLayer(
+      (0): Bottleneck(
+        (conv1): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+        (downsample): Sequential(
+          (0): Conv2d(1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (1): Bottleneck(
+        (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+      (2): Bottleneck(
+        (conv1): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv3): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn3): BatchNorm2d(2048, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (relu): ReLU(inplace=True)
+      )
+      init_cfg={'type': 'Constant', 'val': 0, 'override': {'name': 'norm3'}}
+    )
+  )
+  init_cfg={'type': 'Pretrained', 'checkpoint': 'ckpts/resnet50-19c8e357.pth'}
+  (img_neck): FPN(
+    (lateral_convs): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(2048, 256, kernel_size=(1, 1), stride=(1, 1))
+      )
+    )
+    (fpn_convs): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      )
+    )
+  )
+  init_cfg={'type': 'Xavier', 'layer': 'Conv2d', 'distribution': 'uniform'}
+  (grid_mask): GridMask()
+)
+2026-08-01 14:03:19,311 - mmdet - INFO - Start running, host: lie@gpu-7v100-35-208, work_dir: /home2/lie/xy/MapTR/work_dirs/dense_points_full_train_bs4
+2026-08-01 14:03:19,312 - mmdet - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) CosineAnnealingLrUpdaterHook       
+(ABOVE_NORMAL) Fp16OptimizerHook                  
+(NORMAL      ) CheckpointHook                     
+(NORMAL      ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) CosineAnnealingLrUpdaterHook       
+(NORMAL      ) EvalHook                           
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) CosineAnnealingLrUpdaterHook       
+(NORMAL      ) EvalHook                           
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) Fp16OptimizerHook                  
+(NORMAL      ) CheckpointHook                     
+(NORMAL      ) EvalHook                           
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(NORMAL      ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+before_val_epoch:
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+(VERY_LOW    ) TensorboardLoggerHook              
+ -------------------- 
+2026-08-01 14:03:19,312 - mmdet - INFO - workflow: [('train', 1)], max: 12 epochs
+2026-08-01 14:03:19,314 - mmdet - INFO - Checkpoints will be saved to /home2/lie/xy/MapTR/work_dirs/dense_points_full_train_bs4 by HardDiskBackend.
+projects.mmdet3d_plugin
+WARNING!!!!, Only can be used for obtain inference speed!!!!
+WARNING!!!!, Only can be used for obtain inference speed!!!!
+2026-08-01 14:03:55,205 - mmdet - INFO - Epoch [1][50/14065]	lr: 1.595e-04, eta: 1 day, 9:30:47, time: 0.715, data_time: 0.213, memory: 3672, loss_point_heatmap: 3.6659, loss_point_offset: 0.0183, loss_point_tangent: 0.0839, loss_point_validity: 0.0891, loss: 3.8573, grad_norm: 5.9370
+2026-08-01 14:04:24,826 - mmdet - INFO - Epoch [1][100/14065]	lr: 1.861e-04, eta: 1 day, 6:37:50, time: 0.592, data_time: 0.106, memory: 3672, loss_point_heatmap: 2.8751, loss_point_offset: 0.0070, loss_point_tangent: 0.0700, loss_point_validity: 0.0660, loss: 3.0181, grad_norm: 8.9094
+2026-08-01 14:04:54,646 - mmdet - INFO - Epoch [1][150/14065]	lr: 2.128e-04, eta: 1 day, 5:43:34, time: 0.596, data_time: 0.115, memory: 3672, loss_point_heatmap: 2.3379, loss_point_offset: 0.0057, loss_point_tangent: 0.0708, loss_point_validity: 0.0452, loss: 2.4595, grad_norm: 7.9064
+2026-08-01 14:05:24,330 - mmdet - INFO - Epoch [1][200/14065]	lr: 2.395e-04, eta: 1 day, 5:14:15, time: 0.594, data_time: 0.100, memory: 3672, loss_point_heatmap: 2.0093, loss_point_offset: 0.0053, loss_point_tangent: 0.0697, loss_point_validity: 0.0301, loss: 2.1145, grad_norm: 6.6053
+2026-08-01 14:05:54,081 - mmdet - INFO - Epoch [1][250/14065]	lr: 2.661e-04, eta: 1 day, 4:57:15, time: 0.595, data_time: 0.095, memory: 3672, loss_point_heatmap: 1.9345, loss_point_offset: 0.0048, loss_point_tangent: 0.0693, loss_point_validity: 0.0212, loss: 2.0299, grad_norm: 5.0218
+2026-08-01 14:06:23,592 - mmdet - INFO - Epoch [1][300/14065]	lr: 2.928e-04, eta: 1 day, 4:43:30, time: 0.590, data_time: 0.066, memory: 3672, loss_point_heatmap: 1.7950, loss_point_offset: 0.0048, loss_point_tangent: 0.0716, loss_point_validity: 0.0146, loss: 1.8860, grad_norm: 3.5452
+2026-08-01 14:06:52,968 - mmdet - INFO - Epoch [1][350/14065]	lr: 3.195e-04, eta: 1 day, 4:32:27, time: 0.588, data_time: 0.082, memory: 3672, loss_point_heatmap: 1.7262, loss_point_offset: 0.0046, loss_point_tangent: 0.0616, loss_point_validity: 0.0106, loss: 1.8029, grad_norm: 3.2912
+2026-08-01 14:07:21,717 - mmdet - INFO - Epoch [1][400/14065]	lr: 3.461e-04, eta: 1 day, 4:19:38, time: 0.575, data_time: 0.061, memory: 3672, loss_point_heatmap: 1.6927, loss_point_offset: 0.0043, loss_point_tangent: 0.0719, loss_point_validity: 0.0079, loss: 1.7768, grad_norm: 2.8688
+2026-08-01 14:07:52,009 - mmdet - INFO - Epoch [1][450/14065]	lr: 3.728e-04, eta: 1 day, 4:19:11, time: 0.606, data_time: 0.097, memory: 3672, loss_point_heatmap: 1.7006, loss_point_offset: 0.0043, loss_point_tangent: 0.0759, loss_point_validity: 0.0059, loss: 1.7867, grad_norm: 2.7847
+2026-08-01 14:08:23,006 - mmdet - INFO - Epoch [1][500/14065]	lr: 3.995e-04, eta: 1 day, 4:22:41, time: 0.620, data_time: 0.109, memory: 3672, loss_point_heatmap: 1.6658, loss_point_offset: 0.0043, loss_point_tangent: 0.0676, loss_point_validity: 0.0046, loss: 1.7423, grad_norm: 2.8958
+2026-08-01 14:08:55,059 - mmdet - INFO - Epoch [1][550/14065]	lr: 4.000e-04, eta: 1 day, 4:30:50, time: 0.641, data_time: 0.125, memory: 3672, loss_point_heatmap: 1.6527, loss_point_offset: 0.0042, loss_point_tangent: 0.0723, loss_point_validity: 0.0038, loss: 1.7330, grad_norm: 2.8873
+2026-08-01 14:09:26,954 - mmdet - INFO - Epoch [1][600/14065]	lr: 4.000e-04, eta: 1 day, 4:36:48, time: 0.638, data_time: 0.121, memory: 3672, loss_point_heatmap: 1.6439, loss_point_offset: 0.0042, loss_point_tangent: 0.0656, loss_point_validity: 0.0031, loss: 1.7168, grad_norm: 2.8146
+2026-08-01 14:09:58,532 - mmdet - INFO - Epoch [1][650/14065]	lr: 4.000e-04, eta: 1 day, 4:40:24, time: 0.632, data_time: 0.130, memory: 3672, loss_point_heatmap: 1.6521, loss_point_offset: 0.0042, loss_point_tangent: 0.0813, loss_point_validity: 0.0027, loss: 1.7402, grad_norm: 2.9389
+2026-08-01 14:10:31,055 - mmdet - INFO - Epoch [1][700/14065]	lr: 4.000e-04, eta: 1 day, 4:47:11, time: 0.650, data_time: 0.142, memory: 3672, loss_point_heatmap: 1.6484, loss_point_offset: 0.0041, loss_point_tangent: 0.0735, loss_point_validity: 0.0024, loss: 1.7284, grad_norm: 2.7551
+2026-08-01 14:11:02,532 - mmdet - INFO - Epoch [1][750/14065]	lr: 4.000e-04, eta: 1 day, 4:49:05, time: 0.630, data_time: 0.127, memory: 3672, loss_point_heatmap: 1.6156, loss_point_offset: 0.0041, loss_point_tangent: 0.0705, loss_point_validity: 0.0021, loss: 1.6923, grad_norm: 2.9714
+2026-08-01 14:11:35,035 - mmdet - INFO - Epoch [1][800/14065]	lr: 4.000e-04, eta: 1 day, 4:54:17, time: 0.650, data_time: 0.094, memory: 3672, loss_point_heatmap: 1.6193, loss_point_offset: 0.0042, loss_point_tangent: 0.0708, loss_point_validity: 0.0019, loss: 1.6961, grad_norm: 2.9453
+2026-08-01 14:12:07,464 - mmdet - INFO - Epoch [1][850/14065]	lr: 4.000e-04, eta: 1 day, 4:58:34, time: 0.649, data_time: 0.236, memory: 3672, loss_point_heatmap: 1.6190, loss_point_offset: 0.0041, loss_point_tangent: 0.0705, loss_point_validity: 0.0016, loss: 1.6952, grad_norm: 2.9396
+2026-08-01 14:12:38,385 - mmdet - INFO - Epoch [1][900/14065]	lr: 4.000e-04, eta: 1 day, 4:57:37, time: 0.618, data_time: 0.184, memory: 3672, loss_point_heatmap: 1.6265, loss_point_offset: 0.0041, loss_point_tangent: 0.0744, loss_point_validity: 0.0015, loss: 1.7065, grad_norm: 2.8963
+2026-08-01 14:13:09,080 - mmdet - INFO - Epoch [1][950/14065]	lr: 4.000e-04, eta: 1 day, 4:56:03, time: 0.614, data_time: 0.149, memory: 3672, loss_point_heatmap: 1.5943, loss_point_offset: 0.0040, loss_point_tangent: 0.0685, loss_point_validity: 0.0013, loss: 1.6681, grad_norm: 2.7887
+2026-08-01 14:13:40,759 - mmdet - INFO - Exp name: maptr_dense_points_full_train.py
+2026-08-01 14:13:40,760 - mmdet - INFO - Epoch [1][1000/14065]	lr: 4.000e-04, eta: 1 day, 4:57:20, time: 0.634, data_time: 0.185, memory: 3672, loss_point_heatmap: 1.6187, loss_point_offset: 0.0041, loss_point_tangent: 0.0793, loss_point_validity: 0.0013, loss: 1.7033, grad_norm: 2.8929
+2026-08-01 14:14:11,180 - mmdet - INFO - Epoch [1][1050/14065]	lr: 4.000e-04, eta: 1 day, 4:55:06, time: 0.608, data_time: 0.137, memory: 3672, loss_point_heatmap: 1.5684, loss_point_offset: 0.0041, loss_point_tangent: 0.0665, loss_point_validity: 0.0011, loss: 1.6401, grad_norm: 2.6940
+2026-08-01 14:14:43,238 - mmdet - INFO - Epoch [1][1100/14065]	lr: 4.000e-04, eta: 1 day, 4:57:11, time: 0.641, data_time: 0.206, memory: 3672, loss_point_heatmap: 1.5817, loss_point_offset: 0.0041, loss_point_tangent: 0.0694, loss_point_validity: 0.0010, loss: 1.6562, grad_norm: 2.7059
+2026-08-01 14:15:14,039 - mmdet - INFO - Epoch [1][1150/14065]	lr: 4.000e-04, eta: 1 day, 4:55:59, time: 0.616, data_time: 0.176, memory: 3672, loss_point_heatmap: 1.5572, loss_point_offset: 0.0041, loss_point_tangent: 0.0689, loss_point_validity: 0.0010, loss: 1.6312, grad_norm: 2.7679
+2026-08-01 14:15:44,991 - mmdet - INFO - Epoch [1][1200/14065]	lr: 4.000e-04, eta: 1 day, 4:55:12, time: 0.619, data_time: 0.169, memory: 3672, loss_point_heatmap: 1.5592, loss_point_offset: 0.0040, loss_point_tangent: 0.0699, loss_point_validity: 0.0008, loss: 1.6339, grad_norm: 2.8111
+2026-08-01 14:16:15,905 - mmdet - INFO - Epoch [1][1250/14065]	lr: 4.000e-04, eta: 1 day, 4:54:21, time: 0.618, data_time: 0.165, memory: 3672, loss_point_heatmap: 1.5737, loss_point_offset: 0.0041, loss_point_tangent: 0.0659, loss_point_validity: 0.0008, loss: 1.6445, grad_norm: 2.9548
+2026-08-01 14:16:46,429 - mmdet - INFO - Epoch [1][1300/14065]	lr: 4.000e-04, eta: 1 day, 4:52:41, time: 0.610, data_time: 0.154, memory: 3672, loss_point_heatmap: 1.5531, loss_point_offset: 0.0041, loss_point_tangent: 0.0632, loss_point_validity: 0.0008, loss: 1.6212, grad_norm: 2.9369
+2026-08-01 14:17:17,039 - mmdet - INFO - Epoch [1][1350/14065]	lr: 4.000e-04, eta: 1 day, 4:51:17, time: 0.612, data_time: 0.175, memory: 3672, loss_point_heatmap: 1.5428, loss_point_offset: 0.0040, loss_point_tangent: 0.0650, loss_point_validity: 0.0007, loss: 1.6125, grad_norm: 2.8906
+2026-08-01 14:17:48,562 - mmdet - INFO - Epoch [1][1400/14065]	lr: 4.000e-04, eta: 1 day, 4:51:46, time: 0.630, data_time: 0.184, memory: 3672, loss_point_heatmap: 1.5771, loss_point_offset: 0.0040, loss_point_tangent: 0.0770, loss_point_validity: 0.0006, loss: 1.6588, grad_norm: 2.9639
+2026-08-01 14:18:20,574 - mmdet - INFO - Epoch [1][1450/14065]	lr: 4.000e-04, eta: 1 day, 4:53:07, time: 0.640, data_time: 0.181, memory: 3672, loss_point_heatmap: 1.5646, loss_point_offset: 0.0041, loss_point_tangent: 0.0721, loss_point_validity: 0.0006, loss: 1.6415, grad_norm: 3.0220
+2026-08-01 14:18:52,656 - mmdet - INFO - Epoch [1][1500/14065]	lr: 4.000e-04, eta: 1 day, 4:54:28, time: 0.642, data_time: 0.184, memory: 3672, loss_point_heatmap: 1.5557, loss_point_offset: 0.0040, loss_point_tangent: 0.0671, loss_point_validity: 0.0006, loss: 1.6273, grad_norm: 2.9105
+2026-08-01 14:19:22,955 - mmdet - INFO - Epoch [1][1550/14065]	lr: 4.000e-04, eta: 1 day, 4:52:30, time: 0.606, data_time: 0.144, memory: 3672, loss_point_heatmap: 1.5411, loss_point_offset: 0.0040, loss_point_tangent: 0.0644, loss_point_validity: 0.0005, loss: 1.6101, grad_norm: 2.8591
+2026-08-01 14:19:54,555 - mmdet - INFO - Epoch [1][1600/14065]	lr: 4.000e-04, eta: 1 day, 4:52:53, time: 0.632, data_time: 0.175, memory: 3672, loss_point_heatmap: 1.5216, loss_point_offset: 0.0040, loss_point_tangent: 0.0619, loss_point_validity: 0.0006, loss: 1.5880, grad_norm: 2.8977
+2026-08-01 14:20:24,134 - mmdet - INFO - Epoch [1][1650/14065]	lr: 4.000e-04, eta: 1 day, 4:49:49, time: 0.592, data_time: 0.152, memory: 3672, loss_point_heatmap: 1.5436, loss_point_offset: 0.0041, loss_point_tangent: 0.0591, loss_point_validity: 0.0005, loss: 1.6074, grad_norm: 3.1374
+2026-08-01 14:20:54,811 - mmdet - INFO - Epoch [1][1700/14065]	lr: 4.000e-04, eta: 1 day, 4:48:41, time: 0.614, data_time: 0.146, memory: 3672, loss_point_heatmap: 1.5426, loss_point_offset: 0.0040, loss_point_tangent: 0.0680, loss_point_validity: 0.0005, loss: 1.6151, grad_norm: 2.9383
+2026-08-01 14:21:26,146 - mmdet - INFO - Epoch [1][1750/14065]	lr: 4.000e-04, eta: 1 day, 4:48:38, time: 0.627, data_time: 0.166, memory: 3672, loss_point_heatmap: 1.5352, loss_point_offset: 0.0040, loss_point_tangent: 0.0677, loss_point_validity: 0.0004, loss: 1.6073, grad_norm: 2.9970
+2026-08-01 14:21:57,471 - mmdet - INFO - Epoch [1][1800/14065]	lr: 4.000e-04, eta: 1 day, 4:48:32, time: 0.627, data_time: 0.171, memory: 3672, loss_point_heatmap: 1.5081, loss_point_offset: 0.0040, loss_point_tangent: 0.0611, loss_point_validity: 0.0004, loss: 1.5737, grad_norm: 2.7648
+2026-08-01 14:22:27,627 - mmdet - INFO - Epoch [1][1850/14065]	lr: 4.000e-04, eta: 1 day, 4:46:40, time: 0.603, data_time: 0.145, memory: 3672, loss_point_heatmap: 1.4994, loss_point_offset: 0.0040, loss_point_tangent: 0.0631, loss_point_validity: 0.0004, loss: 1.5670, grad_norm: 2.8575
+2026-08-01 14:22:59,114 - mmdet - INFO - Epoch [1][1900/14065]	lr: 4.000e-04, eta: 1 day, 4:46:49, time: 0.630, data_time: 0.195, memory: 3672, loss_point_heatmap: 1.5117, loss_point_offset: 0.0039, loss_point_tangent: 0.0591, loss_point_validity: 0.0004, loss: 1.5752, grad_norm: 2.9444
+2026-08-01 14:23:28,760 - mmdet - INFO - Epoch [1][1950/14065]	lr: 4.000e-04, eta: 1 day, 4:44:18, time: 0.593, data_time: 0.144, memory: 3672, loss_point_heatmap: 1.5110, loss_point_offset: 0.0039, loss_point_tangent: 0.0663, loss_point_validity: 0.0004, loss: 1.5816, grad_norm: 2.9482
+2026-08-01 14:24:00,771 - mmdet - INFO - Exp name: maptr_dense_points_full_train.py
+2026-08-01 14:24:00,771 - mmdet - INFO - Epoch [1][2000/14065]	lr: 4.000e-04, eta: 1 day, 4:45:11, time: 0.640, data_time: 0.181, memory: 3672, loss_point_heatmap: 1.5150, loss_point_offset: 0.0039, loss_point_tangent: 0.0677, loss_point_validity: 0.0004, loss: 1.5870, grad_norm: 2.6728
+2026-08-01 14:24:33,092 - mmdet - INFO - Epoch [1][2050/14065]	lr: 4.000e-04, eta: 1 day, 4:46:25, time: 0.646, data_time: 0.196, memory: 3672, loss_point_heatmap: 1.5103, loss_point_offset: 0.0039, loss_point_tangent: 0.0655, loss_point_validity: 0.0003, loss: 1.5800, grad_norm: 2.7266
+2026-08-01 14:25:04,065 - mmdet - INFO - Epoch [1][2100/14065]	lr: 4.000e-04, eta: 1 day, 4:45:47, time: 0.619, data_time: 0.160, memory: 3672, loss_point_heatmap: 1.4712, loss_point_offset: 0.0040, loss_point_tangent: 0.0666, loss_point_validity: 0.0003, loss: 1.5421, grad_norm: 2.7780
+2026-08-01 14:25:36,303 - mmdet - INFO - Epoch [1][2150/14065]	lr: 4.000e-04, eta: 1 day, 4:46:47, time: 0.645, data_time: 0.178, memory: 3672, loss_point_heatmap: 1.4830, loss_point_offset: 0.0039, loss_point_tangent: 0.0654, loss_point_validity: 0.0004, loss: 1.5528, grad_norm: 2.8455
+2026-08-01 14:26:07,256 - mmdet - INFO - Epoch [1][2200/14065]	lr: 4.000e-04, eta: 1 day, 4:46:05, time: 0.619, data_time: 0.149, memory: 3672, loss_point_heatmap: 1.4762, loss_point_offset: 0.0040, loss_point_tangent: 0.0657, loss_point_validity: 0.0003, loss: 1.5461, grad_norm: 2.9672
+2026-08-01 14:26:39,173 - mmdet - INFO - Epoch [1][2250/14065]	lr: 4.000e-04, eta: 1 day, 4:46:35, time: 0.638, data_time: 0.180, memory: 3672, loss_point_heatmap: 1.4782, loss_point_offset: 0.0039, loss_point_tangent: 0.0666, loss_point_validity: 0.0003, loss: 1.5491, grad_norm: 2.7168
+2026-08-01 14:27:08,668 - mmdet - INFO - Epoch [1][2300/14065]	lr: 4.000e-04, eta: 1 day, 4:44:08, time: 0.590, data_time: 0.129, memory: 3672, loss_point_heatmap: 1.4918, loss_point_offset: 0.0039, loss_point_tangent: 0.0686, loss_point_validity: 0.0003, loss: 1.5647, grad_norm: 3.1587
+2026-08-01 14:27:39,814 - mmdet - INFO - Epoch [1][2350/14065]	lr: 4.000e-04, eta: 1 day, 4:43:42, time: 0.623, data_time: 0.166, memory: 3672, loss_point_heatmap: 1.5087, loss_point_offset: 0.0039, loss_point_tangent: 0.0726, loss_point_validity: 0.0003, loss: 1.5854, grad_norm: 2.9011
+2026-08-01 14:28:11,203 - mmdet - INFO - Epoch [1][2400/14065]	lr: 4.000e-04, eta: 1 day, 4:43:33, time: 0.628, data_time: 0.155, memory: 3672, loss_point_heatmap: 1.5120, loss_point_offset: 0.0039, loss_point_tangent: 0.0631, loss_point_validity: 0.0003, loss: 1.5793, grad_norm: 2.8813
+2026-08-01 14:28:41,737 - mmdet - INFO - Epoch [1][2450/14065]	lr: 4.000e-04, eta: 1 day, 4:42:25, time: 0.611, data_time: 0.161, memory: 3672, loss_point_heatmap: 1.5112, loss_point_offset: 0.0039, loss_point_tangent: 0.0651, loss_point_validity: 0.0003, loss: 1.5805, grad_norm: 3.1196
+2026-08-01 14:29:13,227 - mmdet - INFO - Epoch [1][2500/14065]	lr: 4.000e-04, eta: 1 day, 4:42:22, time: 0.630, data_time: 0.186, memory: 3672, loss_point_heatmap: 1.4628, loss_point_offset: 0.0039, loss_point_tangent: 0.0590, loss_point_validity: 0.0002, loss: 1.5259, grad_norm: 2.8977
+2026-08-01 14:29:43,575 - mmdet - INFO - Epoch [1][2550/14065]	lr: 4.000e-04, eta: 1 day, 4:41:04, time: 0.607, data_time: 0.129, memory: 3672, loss_point_heatmap: 1.4838, loss_point_offset: 0.0039, loss_point_tangent: 0.0684, loss_point_validity: 0.0003, loss: 1.5564, grad_norm: 2.7319
+2026-08-01 14:30:14,793 - mmdet - INFO - Epoch [1][2600/14065]	lr: 4.000e-04, eta: 1 day, 4:40:43, time: 0.624, data_time: 0.166, memory: 3672, loss_point_heatmap: 1.4723, loss_point_offset: 0.0039, loss_point_tangent: 0.0676, loss_point_validity: 0.0002, loss: 1.5441, grad_norm: 2.9641
+2026-08-01 14:30:45,801 - mmdet - INFO - Epoch [1][2650/14065]	lr: 4.000e-04, eta: 1 day, 4:40:08, time: 0.620, data_time: 0.162, memory: 3672, loss_point_heatmap: 1.4830, loss_point_offset: 0.0040, loss_point_tangent: 0.0654, loss_point_validity: 0.0003, loss: 1.5526, grad_norm: 2.8133
+2026-08-01 14:31:17,487 - mmdet - INFO - Epoch [1][2700/14065]	lr: 4.000e-04, eta: 1 day, 4:40:15, time: 0.634, data_time: 0.171, memory: 3672, loss_point_heatmap: 1.4807, loss_point_offset: 0.0040, loss_point_tangent: 0.0656, loss_point_validity: 0.0002, loss: 1.5506, grad_norm: 2.7340
+2026-08-01 14:31:48,879 - mmdet - INFO - Epoch [1][2750/14065]	lr: 4.000e-04, eta: 1 day, 4:40:03, time: 0.628, data_time: 0.170, memory: 3672, loss_point_heatmap: 1.4810, loss_point_offset: 0.0040, loss_point_tangent: 0.0612, loss_point_validity: 0.0002, loss: 1.5464, grad_norm: 2.8180
+2026-08-01 14:32:20,027 - mmdet - INFO - Epoch [1][2800/14065]	lr: 4.000e-04, eta: 1 day, 4:39:36, time: 0.623, data_time: 0.161, memory: 3672, loss_point_heatmap: 1.4702, loss_point_offset: 0.0039, loss_point_tangent: 0.0706, loss_point_validity: 0.0002, loss: 1.5449, grad_norm: 2.6912
+2026-08-01 14:32:51,051 - mmdet - INFO - Epoch [1][2850/14065]	lr: 4.000e-04, eta: 1 day, 4:39:02, time: 0.621, data_time: 0.146, memory: 3672, loss_point_heatmap: 1.4414, loss_point_offset: 0.0039, loss_point_tangent: 0.0522, loss_point_validity: 0.0002, loss: 1.4977, grad_norm: 3.0801
+2026-08-01 14:33:22,007 - mmdet - INFO - Epoch [1][2900/14065]	lr: 4.000e-04, eta: 1 day, 4:38:24, time: 0.619, data_time: 0.183, memory: 3672, loss_point_heatmap: 1.4475, loss_point_offset: 0.0039, loss_point_tangent: 0.0567, loss_point_validity: 0.0002, loss: 1.5083, grad_norm: 2.8913
+2026-08-01 14:33:53,805 - mmdet - INFO - Epoch [1][2950/14065]	lr: 4.000e-04, eta: 1 day, 4:38:33, time: 0.636, data_time: 0.186, memory: 3672, loss_point_heatmap: 1.4778, loss_point_offset: 0.0039, loss_point_tangent: 0.0622, loss_point_validity: 0.0002, loss: 1.5442, grad_norm: 2.8387
+2026-08-01 14:34:24,313 - mmdet - INFO - Exp name: maptr_dense_points_full_train.py
+2026-08-01 14:34:24,313 - mmdet - INFO - Epoch [1][3000/14065]	lr: 4.000e-04, eta: 1 day, 4:37:30, time: 0.610, data_time: 0.149, memory: 3672, loss_point_heatmap: 1.4351, loss_point_offset: 0.0039, loss_point_tangent: 0.0642, loss_point_validity: 0.0002, loss: 1.5033, grad_norm: 2.6374
+2026-08-01 14:34:54,820 - mmdet - INFO - Epoch [1][3050/14065]	lr: 4.000e-04, eta: 1 day, 4:36:27, time: 0.610, data_time: 0.156, memory: 3672, loss_point_heatmap: 1.4283, loss_point_offset: 0.0039, loss_point_tangent: 0.0630, loss_point_validity: 0.0002, loss: 1.4954, grad_norm: 2.7025
+2026-08-01 14:35:26,553 - mmdet - INFO - Epoch [1][3100/14065]	lr: 4.000e-04, eta: 1 day, 4:36:32, time: 0.635, data_time: 0.158, memory: 3672, loss_point_heatmap: 1.4049, loss_point_offset: 0.0039, loss_point_tangent: 0.0602, loss_point_validity: 0.0001, loss: 1.4691, grad_norm: 2.8848
+2026-08-01 14:35:57,341 - mmdet - INFO - Epoch [1][3150/14065]	lr: 4.000e-04, eta: 1 day, 4:35:45, time: 0.616, data_time: 0.129, memory: 3672, loss_point_heatmap: 1.4406, loss_point_offset: 0.0039, loss_point_tangent: 0.0558, loss_point_validity: 0.0002, loss: 1.5005, grad_norm: 2.9583
+2026-08-01 14:36:28,274 - mmdet - INFO - Epoch [1][3200/14065]	lr: 4.000e-04, eta: 1 day, 4:35:07, time: 0.619, data_time: 0.171, memory: 3672, loss_point_heatmap: 1.4600, loss_point_offset: 0.0039, loss_point_tangent: 0.0633, loss_point_validity: 0.0001, loss: 1.5274, grad_norm: 2.8786
+2026-08-01 14:37:00,111 - mmdet - INFO - Epoch [1][3250/14065]	lr: 4.000e-04, eta: 1 day, 4:35:14, time: 0.637, data_time: 0.192, memory: 3672, loss_point_heatmap: 1.4508, loss_point_offset: 0.0038, loss_point_tangent: 0.0637, loss_point_validity: 0.0002, loss: 1.5185, grad_norm: 2.9167
+2026-08-01 14:37:32,295 - mmdet - INFO - Epoch [1][3300/14065]	lr: 4.000e-04, eta: 1 day, 4:35:38, time: 0.644, data_time: 0.167, memory: 3672, loss_point_heatmap: 1.4685, loss_point_offset: 0.0039, loss_point_tangent: 0.0639, loss_point_validity: 0.0001, loss: 1.5365, grad_norm: 2.9790
+2026-08-01 14:38:04,896 - mmdet - INFO - Epoch [1][3350/14065]	lr: 4.000e-04, eta: 1 day, 4:36:21, time: 0.652, data_time: 0.198, memory: 3672, loss_point_heatmap: 1.4374, loss_point_offset: 0.0039, loss_point_tangent: 0.0605, loss_point_validity: 0.0001, loss: 1.5020, grad_norm: 2.8409
+2026-08-01 14:38:35,534 - mmdet - INFO - Epoch [1][3400/14065]	lr: 4.000e-04, eta: 1 day, 4:35:26, time: 0.613, data_time: 0.158, memory: 3672, loss_point_heatmap: 1.4556, loss_point_offset: 0.0039, loss_point_tangent: 0.0664, loss_point_validity: 0.0001, loss: 1.5260, grad_norm: 2.8206
+2026-08-01 14:39:06,649 - mmdet - INFO - Epoch [1][3450/14065]	lr: 4.000e-04, eta: 1 day, 4:34:55, time: 0.622, data_time: 0.146, memory: 3672, loss_point_heatmap: 1.4183, loss_point_offset: 0.0039, loss_point_tangent: 0.0554, loss_point_validity: 0.0001, loss: 1.4777, grad_norm: 2.9527
+2026-08-01 14:39:38,494 - mmdet - INFO - Epoch [1][3500/14065]	lr: 4.000e-04, eta: 1 day, 4:34:58, time: 0.637, data_time: 0.175, memory: 3672, loss_point_heatmap: 1.4264, loss_point_offset: 0.0039, loss_point_tangent: 0.0603, loss_point_validity: 0.0001, loss: 1.4908, grad_norm: 2.9880
+2026-08-01 14:40:08,458 - mmdet - INFO - Epoch [1][3550/14065]	lr: 4.000e-04, eta: 1 day, 4:33:33, time: 0.599, data_time: 0.144, memory: 3672, loss_point_heatmap: 1.4358, loss_point_offset: 0.0039, loss_point_tangent: 0.0641, loss_point_validity: 0.0002, loss: 1.5040, grad_norm: 2.9080
+2026-08-01 14:40:39,537 - mmdet - INFO - Epoch [1][3600/14065]	lr: 4.000e-04, eta: 1 day, 4:33:00, time: 0.622, data_time: 0.154, memory: 3672, loss_point_heatmap: 1.4136, loss_point_offset: 0.0039, loss_point_tangent: 0.0561, loss_point_validity: 0.0002, loss: 1.4738, grad_norm: 2.9245
+2026-08-01 14:41:12,489 - mmdet - INFO - Epoch [1][3650/14065]	lr: 4.000e-04, eta: 1 day, 4:33:52, time: 0.659, data_time: 0.225, memory: 3672, loss_point_heatmap: 1.3953, loss_point_offset: 0.0039, loss_point_tangent: 0.0526, loss_point_validity: 0.0002, loss: 1.4519, grad_norm: 2.7620
+2026-08-01 14:41:44,468 - mmdet - INFO - Epoch [1][3700/14065]	lr: 4.000e-04, eta: 1 day, 4:33:59, time: 0.640, data_time: 0.188, memory: 3672, loss_point_heatmap: 1.3990, loss_point_offset: 0.0038, loss_point_tangent: 0.0703, loss_point_validity: 0.0001, loss: 1.4732, grad_norm: 2.9071
+2026-08-01 14:42:14,470 - mmdet - INFO - Epoch [1][3750/14065]	lr: 4.000e-04, eta: 1 day, 4:32:37, time: 0.600, data_time: 0.124, memory: 3672, loss_point_heatmap: 1.4004, loss_point_offset: 0.0039, loss_point_tangent: 0.0608, loss_point_validity: 0.0001, loss: 1.4652, grad_norm: 2.8575
+2026-08-01 14:42:46,100 - mmdet - INFO - Epoch [1][3800/14065]	lr: 4.000e-04, eta: 1 day, 4:32:27, time: 0.633, data_time: 0.178, memory: 3672, loss_point_heatmap: 1.3777, loss_point_offset: 0.0039, loss_point_tangent: 0.0595, loss_point_validity: 0.0001, loss: 1.4412, grad_norm: 2.9213
+2026-08-01 14:43:17,800 - mmdet - INFO - Epoch [1][3850/14065]	lr: 4.000e-04, eta: 1 day, 4:32:20, time: 0.634, data_time: 0.183, memory: 3672, loss_point_heatmap: 1.4314, loss_point_offset: 0.0039, loss_point_tangent: 0.0623, loss_point_validity: 0.0001, loss: 1.4977, grad_norm: 3.0010
+2026-08-01 14:43:48,430 - mmdet - INFO - Epoch [1][3900/14065]	lr: 4.000e-04, eta: 1 day, 4:31:27, time: 0.613, data_time: 0.146, memory: 3672, loss_point_heatmap: 1.3656, loss_point_offset: 0.0039, loss_point_tangent: 0.0577, loss_point_validity: 0.0001, loss: 1.4273, grad_norm: 2.9284
+2026-08-01 14:44:19,319 - mmdet - INFO - Epoch [1][3950/14065]	lr: 4.000e-04, eta: 1 day, 4:30:46, time: 0.618, data_time: 0.157, memory: 3672, loss_point_heatmap: 1.4198, loss_point_offset: 0.0039, loss_point_tangent: 0.0595, loss_point_validity: 0.0001, loss: 1.4832, grad_norm: 3.0251
+2026-08-01 14:44:50,562 - mmdet - INFO - Exp name: maptr_dense_points_full_train.py
+2026-08-01 14:44:50,563 - mmdet - INFO - Epoch [1][4000/14065]	lr: 4.000e-04, eta: 1 day, 4:30:19, time: 0.625, data_time: 0.185, memory: 3672, loss_point_heatmap: 1.3951, loss_point_offset: 0.0039, loss_point_tangent: 0.0579, loss_point_validity: 0.0001, loss: 1.4570, grad_norm: 2.8259
+2026-08-01 14:45:23,132 - mmdet - INFO - Epoch [1][4050/14065]	lr: 4.000e-04, eta: 1 day, 4:30:46, time: 0.651, data_time: 0.181, memory: 3672, loss_point_heatmap: 1.4069, loss_point_offset: 0.0038, loss_point_tangent: 0.0609, loss_point_validity: 0.0001, loss: 1.4718, grad_norm: 2.7035
+2026-08-01 14:45:55,095 - mmdet - INFO - Epoch [1][4100/14065]	lr: 4.000e-04, eta: 1 day, 4:30:47, time: 0.639, data_time: 0.189, memory: 3672, loss_point_heatmap: 1.3829, loss_point_offset: 0.0038, loss_point_tangent: 0.0541, loss_point_validity: 0.0001, loss: 1.4409, grad_norm: 3.1112
+2026-08-01 14:46:25,266 - mmdet - INFO - Epoch [1][4150/14065]	lr: 4.000e-04, eta: 1 day, 4:29:36, time: 0.603, data_time: 0.148, memory: 3672, loss_point_heatmap: 1.3690, loss_point_offset: 0.0039, loss_point_tangent: 0.0552, loss_point_validity: 0.0001, loss: 1.4281, grad_norm: 2.9682
+2026-08-01 14:46:56,630 - mmdet - INFO - Epoch [1][4200/14065]	lr: 4.000e-04, eta: 1 day, 4:29:14, time: 0.627, data_time: 0.155, memory: 3672, loss_point_heatmap: 1.3764, loss_point_offset: 0.0038, loss_point_tangent: 0.0551, loss_point_validity: 0.0001, loss: 1.4355, grad_norm: 3.0222
+2026-08-01 14:47:26,968 - mmdet - INFO - Epoch [1][4250/14065]	lr: 4.000e-04, eta: 1 day, 4:28:11, time: 0.607, data_time: 0.141, memory: 3672, loss_point_heatmap: 1.3911, loss_point_offset: 0.0039, loss_point_tangent: 0.0594, loss_point_validity: 0.0001, loss: 1.4545, grad_norm: 3.1330
+2026-08-01 14:47:58,791 - mmdet - INFO - Epoch [1][4300/14065]	lr: 4.000e-04, eta: 1 day, 4:28:05, time: 0.636, data_time: 0.169, memory: 3672, loss_point_heatmap: 1.3899, loss_point_offset: 0.0039, loss_point_tangent: 0.0543, loss_point_validity: 0.0001, loss: 1.4482, grad_norm: 2.7617
+2026-08-01 14:48:29,096 - mmdet - INFO - Epoch [1][4350/14065]	lr: 4.000e-04, eta: 1 day, 4:27:02, time: 0.606, data_time: 0.142, memory: 3672, loss_point_heatmap: 1.3915, loss_point_offset: 0.0039, loss_point_tangent: 0.0608, loss_point_validity: 0.0001, loss: 1.4563, grad_norm: 3.0538
+2026-08-01 14:49:00,084 - mmdet - INFO - Epoch [1][4400/14065]	lr: 4.000e-04, eta: 1 day, 4:26:25, time: 0.620, data_time: 0.158, memory: 3672, loss_point_heatmap: 1.3668, loss_point_offset: 0.0038, loss_point_tangent: 0.0556, loss_point_validity: 0.0001, loss: 1.4263, grad_norm: 3.2145
+2026-08-01 14:49:31,265 - mmdet - INFO - Epoch [1][4450/14065]	lr: 4.000e-04, eta: 1 day, 4:25:55, time: 0.624, data_time: 0.171, memory: 3672, loss_point_heatmap: 1.3843, loss_point_offset: 0.0038, loss_point_tangent: 0.0612, loss_point_validity: 0.0001, loss: 1.4493, grad_norm: 3.0274
+2026-08-01 14:50:03,679 - mmdet - INFO - Epoch [1][4500/14065]	lr: 4.000e-04, eta: 1 day, 4:26:10, time: 0.648, data_time: 0.178, memory: 3672, loss_point_heatmap: 1.3438, loss_point_offset: 0.0038, loss_point_tangent: 0.0541, loss_point_validity: 0.0001, loss: 1.4017, grad_norm: 2.9760
+2026-08-01 14:50:35,966 - mmdet - INFO - Epoch [1][4550/14065]	lr: 4.000e-04, eta: 1 day, 4:26:20, time: 0.646, data_time: 0.184, memory: 3672, loss_point_heatmap: 1.3983, loss_point_offset: 0.0038, loss_point_tangent: 0.0616, loss_point_validity: 0.0002, loss: 1.4639, grad_norm: 3.0632
+2026-08-01 14:51:07,411 - mmdet - INFO - Epoch [1][4600/14065]	lr: 4.000e-04, eta: 1 day, 4:25:59, time: 0.629, data_time: 0.187, memory: 3672, loss_point_heatmap: 1.3429, loss_point_offset: 0.0039, loss_point_tangent: 0.0542, loss_point_validity: 0.0001, loss: 1.4011, grad_norm: 2.8425
+2026-08-01 14:51:38,150 - mmdet - INFO - Epoch [1][4650/14065]	lr: 4.000e-04, eta: 1 day, 4:25:12, time: 0.615, data_time: 0.142, memory: 3672, loss_point_heatmap: 1.3439, loss_point_offset: 0.0038, loss_point_tangent: 0.0580, loss_point_validity: 0.0001, loss: 1.4058, grad_norm: 3.0017
+2026-08-01 14:52:09,208 - mmdet - INFO - Epoch [1][4700/14065]	lr: 4.000e-04, eta: 1 day, 4:24:37, time: 0.621, data_time: 0.176, memory: 3672, loss_point_heatmap: 1.3824, loss_point_offset: 0.0038, loss_point_tangent: 0.0620, loss_point_validity: 0.0001, loss: 1.4483, grad_norm: 3.0808
+2026-08-01 14:52:39,169 - mmdet - INFO - Epoch [1][4750/14065]	lr: 4.000e-04, eta: 1 day, 4:23:24, time: 0.599, data_time: 0.158, memory: 3672, loss_point_heatmap: 1.3363, loss_point_offset: 0.0038, loss_point_tangent: 0.0493, loss_point_validity: 0.0001, loss: 1.3895, grad_norm: 3.0819
+2026-08-01 14:53:11,118 - mmdet - INFO - Epoch [1][4800/14065]	lr: 4.000e-04, eta: 1 day, 4:23:20, time: 0.639, data_time: 0.165, memory: 3672, loss_point_heatmap: 1.3428, loss_point_offset: 0.0038, loss_point_tangent: 0.0575, loss_point_validity: 0.0001, loss: 1.4041, grad_norm: 2.8896
+2026-08-01 14:53:41,872 - mmdet - INFO - Epoch [1][4850/14065]	lr: 4.000e-04, eta: 1 day, 4:22:35, time: 0.615, data_time: 0.164, memory: 3672, loss_point_heatmap: 1.3599, loss_point_offset: 0.0038, loss_point_tangent: 0.0612, loss_point_validity: 0.0001, loss: 1.4250, grad_norm: 2.9351
+2026-08-01 14:54:13,733 - mmdet - INFO - Epoch [1][4900/14065]	lr: 4.000e-04, eta: 1 day, 4:22:28, time: 0.637, data_time: 0.166, memory: 3672, loss_point_heatmap: 1.3735, loss_point_offset: 0.0038, loss_point_tangent: 0.0590, loss_point_validity: 0.0001, loss: 1.4363, grad_norm: 3.0339
+2026-08-01 14:54:45,257 - mmdet - INFO - Epoch [1][4950/14065]	lr: 4.000e-04, eta: 1 day, 4:22:08, time: 0.630, data_time: 0.173, memory: 3672, loss_point_heatmap: 1.3955, loss_point_offset: 0.0038, loss_point_tangent: 0.0642, loss_point_validity: 0.0001, loss: 1.4636, grad_norm: 2.9434
+2026-08-01 14:55:16,657 - mmdet - INFO - Exp name: maptr_dense_points_full_train.py
+2026-08-01 14:55:16,658 - mmdet - INFO - Epoch [1][5000/14065]	lr: 4.000e-04, eta: 1 day, 4:21:45, time: 0.628, data_time: 0.176, memory: 3672, loss_point_heatmap: 1.3614, loss_point_offset: 0.0038, loss_point_tangent: 0.0597, loss_point_validity: 0.0001, loss: 1.4249, grad_norm: 3.0215
+2026-08-01 14:55:47,485 - mmdet - INFO - Epoch [1][5050/14065]	lr: 4.000e-04, eta: 1 day, 4:21:02, time: 0.617, data_time: 0.169, memory: 3672, loss_point_heatmap: 1.3215, loss_point_offset: 0.0038, loss_point_tangent: 0.0522, loss_point_validity: 0.0001, loss: 1.3776, grad_norm: 3.0905
+2026-08-01 14:56:19,024 - mmdet - INFO - Epoch [1][5100/14065]	lr: 4.000e-04, eta: 1 day, 4:20:43, time: 0.631, data_time: 0.186, memory: 3672, loss_point_heatmap: 1.3520, loss_point_offset: 0.0038, loss_point_tangent: 0.0550, loss_point_validity: 0.0001, loss: 1.4108, grad_norm: 3.0685
+2026-08-01 14:56:50,432 - mmdet - INFO - Epoch [1][5150/14065]	lr: 4.000e-04, eta: 1 day, 4:20:19, time: 0.628, data_time: 0.175, memory: 3672, loss_point_heatmap: 1.3276, loss_point_offset: 0.0038, loss_point_tangent: 0.0553, loss_point_validity: 0.0000, loss: 1.3868, grad_norm: 3.0482
+2026-08-01 14:57:23,070 - mmdet - INFO - Epoch [1][5200/14065]	lr: 4.000e-04, eta: 1 day, 4:20:34, time: 0.653, data_time: 0.215, memory: 3672, loss_point_heatmap: 1.3541, loss_point_offset: 0.0038, loss_point_tangent: 0.0573, loss_point_validity: 0.0000, loss: 1.4152, grad_norm: 3.0313
+2026-08-01 14:57:52,871 - mmdet - INFO - Epoch [1][5250/14065]	lr: 4.000e-04, eta: 1 day, 4:19:20, time: 0.596, data_time: 0.150, memory: 3672, loss_point_heatmap: 1.3245, loss_point_offset: 0.0038, loss_point_tangent: 0.0513, loss_point_validity: 0.0001, loss: 1.3796, grad_norm: 2.9752
+2026-08-01 14:58:28,321 - mmdet - INFO - Epoch [1][5300/14065]	lr: 4.000e-04, eta: 1 day, 4:21:01, time: 0.709, data_time: 0.252, memory: 3672, loss_point_heatmap: 1.3109, loss_point_offset: 0.0038, loss_point_tangent: 0.0521, loss_point_validity: 0.0000, loss: 1.3668, grad_norm: 3.1067
+2026-08-01 14:58:59,456 - mmdet - INFO - Epoch [1][5350/14065]	lr: 4.000e-04, eta: 1 day, 4:20:27, time: 0.623, data_time: 0.158, memory: 3672, loss_point_heatmap: 1.3663, loss_point_offset: 0.0038, loss_point_tangent: 0.0630, loss_point_validity: 0.0000, loss: 1.4331, grad_norm: 3.1566
+2026-08-01 14:59:30,914 - mmdet - INFO - Epoch [1][5400/14065]	lr: 4.000e-04, eta: 1 day, 4:20:03, time: 0.629, data_time: 0.167, memory: 3672, loss_point_heatmap: 1.3371, loss_point_offset: 0.0038, loss_point_tangent: 0.0549, loss_point_validity: 0.0001, loss: 1.3959, grad_norm: 3.1970
+2026-08-01 15:00:01,194 - mmdet - INFO - Epoch [1][5450/14065]	lr: 4.000e-04, eta: 1 day, 4:19:04, time: 0.606, data_time: 0.154, memory: 3672, loss_point_heatmap: 1.3583, loss_point_offset: 0.0038, loss_point_tangent: 0.0524, loss_point_validity: 0.0000, loss: 1.4146, grad_norm: 3.0669
+2026-08-01 15:00:33,572 - mmdet - INFO - Epoch [1][5500/14065]	lr: 4.000e-04, eta: 1 day, 4:19:07, time: 0.648, data_time: 0.201, memory: 3672, loss_point_heatmap: 1.3268, loss_point_offset: 0.0038, loss_point_tangent: 0.0534, loss_point_validity: 0.0000, loss: 1.3841, grad_norm: 3.1702
+2026-08-01 15:01:03,981 - mmdet - INFO - Epoch [1][5550/14065]	lr: 4.000e-04, eta: 1 day, 4:18:12, time: 0.608, data_time: 0.165, memory: 3672, loss_point_heatmap: 1.3188, loss_point_offset: 0.0038, loss_point_tangent: 0.0500, loss_point_validity: 0.0000, loss: 1.3727, grad_norm: 3.1808
+2026-08-01 15:01:34,062 - mmdet - INFO - Epoch [1][5600/14065]	lr: 4.000e-04, eta: 1 day, 4:17:08, time: 0.602, data_time: 0.130, memory: 3672, loss_point_heatmap: 1.3266, loss_point_offset: 0.0037, loss_point_tangent: 0.0556, loss_point_validity: 0.0001, loss: 1.3861, grad_norm: 3.1090
+2026-08-01 15:02:03,823 - mmdet - INFO - Epoch [1][5650/14065]	lr: 4.000e-04, eta: 1 day, 4:15:55, time: 0.595, data_time: 0.147, memory: 3672, loss_point_heatmap: 1.3411, loss_point_offset: 0.0037, loss_point_tangent: 0.0494, loss_point_validity: 0.0000, loss: 1.3943, grad_norm: 3.0819
+2026-08-01 15:02:35,442 - mmdet - INFO - Epoch [1][5700/14065]	lr: 4.000e-04, eta: 1 day, 4:15:36, time: 0.632, data_time: 0.183, memory: 3672, loss_point_heatmap: 1.3229, loss_point_offset: 0.0038, loss_point_tangent: 0.0538, loss_point_validity: 0.0001, loss: 1.3806, grad_norm: 2.9812
+2026-08-01 15:03:06,305 - mmdet - INFO - Epoch [1][5750/14065]	lr: 4.000e-04, eta: 1 day, 4:14:56, time: 0.617, data_time: 0.149, memory: 3672, loss_point_heatmap: 1.3191, loss_point_offset: 0.0038, loss_point_tangent: 0.0563, loss_point_validity: 0.0000, loss: 1.3792, grad_norm: 3.0880
+2026-08-01 15:03:36,734 - mmdet - INFO - Epoch [1][5800/14065]	lr: 4.000e-04, eta: 1 day, 4:14:03, time: 0.609, data_time: 0.155, memory: 3672, loss_point_heatmap: 1.3145, loss_point_offset: 0.0038, loss_point_tangent: 0.0558, loss_point_validity: 0.0000, loss: 1.3741, grad_norm: 3.1610
+2026-08-01 15:04:08,108 - mmdet - INFO - Epoch [1][5850/14065]	lr: 4.000e-04, eta: 1 day, 4:13:37, time: 0.627, data_time: 0.173, memory: 3672, loss_point_heatmap: 1.3110, loss_point_offset: 0.0038, loss_point_tangent: 0.0512, loss_point_validity: 0.0000, loss: 1.3661, grad_norm: 2.8954
+2026-08-01 15:04:39,131 - mmdet - INFO - Epoch [1][5900/14065]	lr: 4.000e-04, eta: 1 day, 4:13:02, time: 0.620, data_time: 0.146, memory: 3672, loss_point_heatmap: 1.2976, loss_point_offset: 0.0037, loss_point_tangent: 0.0558, loss_point_validity: 0.0000, loss: 1.3572, grad_norm: 3.0447
+2026-08-01 15:05:10,204 - mmdet - INFO - Epoch [1][5950/14065]	lr: 4.000e-04, eta: 1 day, 4:12:27, time: 0.621, data_time: 0.153, memory: 3672, loss_point_heatmap: 1.3264, loss_point_offset: 0.0038, loss_point_tangent: 0.0567, loss_point_validity: 0.0000, loss: 1.3869, grad_norm: 3.0404
+2026-08-01 15:05:41,991 - mmdet - INFO - Exp name: maptr_dense_points_full_train.py
+2026-08-01 15:05:41,992 - mmdet - INFO - Epoch [1][6000/14065]	lr: 4.000e-04, eta: 1 day, 4:12:13, time: 0.636, data_time: 0.180, memory: 3672, loss_point_heatmap: 1.2987, loss_point_offset: 0.0038, loss_point_tangent: 0.0562, loss_point_validity: 0.0000, loss: 1.3587, grad_norm: 2.9996
+2026-08-01 15:06:13,834 - mmdet - INFO - Epoch [1][6050/14065]	lr: 4.000e-04, eta: 1 day, 4:11:59, time: 0.637, data_time: 0.169, memory: 3672, loss_point_heatmap: 1.2798, loss_point_offset: 0.0037, loss_point_tangent: 0.0473, loss_point_validity: 0.0000, loss: 1.3309, grad_norm: 2.9917
+2026-08-01 15:06:46,355 - mmdet - INFO - Epoch [1][6100/14065]	lr: 4.000e-04, eta: 1 day, 4:12:03, time: 0.650, data_time: 0.205, memory: 3672, loss_point_heatmap: 1.2852, loss_point_offset: 0.0038, loss_point_tangent: 0.0479, loss_point_validity: 0.0000, loss: 1.3368, grad_norm: 3.2813
+2026-08-01 15:07:16,387 - mmdet - INFO - Epoch [1][6150/14065]	lr: 4.000e-04, eta: 1 day, 4:11:01, time: 0.601, data_time: 0.130, memory: 3672, loss_point_heatmap: 1.3395, loss_point_offset: 0.0038, loss_point_tangent: 0.0566, loss_point_validity: 0.0000, loss: 1.3999, grad_norm: 3.2906
+2026-08-01 15:07:46,774 - mmdet - INFO - Epoch [1][6200/14065]	lr: 4.000e-04, eta: 1 day, 4:10:09, time: 0.608, data_time: 0.138, memory: 3672, loss_point_heatmap: 1.2985, loss_point_offset: 0.0038, loss_point_tangent: 0.0499, loss_point_validity: 0.0001, loss: 1.3523, grad_norm: 3.0873
+2026-08-01 15:08:17,295 - mmdet - INFO - Epoch [1][6250/14065]	lr: 4.000e-04, eta: 1 day, 4:09:20, time: 0.610, data_time: 0.150, memory: 3672, loss_point_heatmap: 1.2956, loss_point_offset: 0.0038, loss_point_tangent: 0.0498, loss_point_validity: 0.0000, loss: 1.3492, grad_norm: 3.0134
+2026-08-01 15:08:49,312 - mmdet - INFO - Epoch [1][6300/14065]	lr: 4.000e-04, eta: 1 day, 4:09:11, time: 0.640, data_time: 0.192, memory: 3672, loss_point_heatmap: 1.2934, loss_point_offset: 0.0038, loss_point_tangent: 0.0615, loss_point_validity: 0.0000, loss: 1.3587, grad_norm: 2.9591
+2026-08-01 15:09:19,030 - mmdet - INFO - Epoch [1][6350/14065]	lr: 4.000e-04, eta: 1 day, 4:08:02, time: 0.594, data_time: 0.123, memory: 3672, loss_point_heatmap: 1.2868, loss_point_offset: 0.0037, loss_point_tangent: 0.0543, loss_point_validity: 0.0001, loss: 1.3450, grad_norm: 3.1381
+2026-08-01 15:09:51,812 - mmdet - INFO - Epoch [1][6400/14065]	lr: 4.000e-04, eta: 1 day, 4:08:11, time: 0.656, data_time: 0.187, memory: 3672, loss_point_heatmap: 1.3214, loss_point_offset: 0.0038, loss_point_tangent: 0.0540, loss_point_validity: 0.0000, loss: 1.3792, grad_norm: 3.0809
+2026-08-01 15:10:23,614 - mmdet - INFO - Epoch [1][6450/14065]	lr: 4.000e-04, eta: 1 day, 4:07:56, time: 0.636, data_time: 0.199, memory: 3672, loss_point_heatmap: 1.3225, loss_point_offset: 0.0038, loss_point_tangent: 0.0621, loss_point_validity: 0.0000, loss: 1.3884, grad_norm: 3.0038
+2026-08-01 15:10:53,303 - mmdet - INFO - Epoch [1][6500/14065]	lr: 4.000e-04, eta: 1 day, 4:06:47, time: 0.594, data_time: 0.118, memory: 3672, loss_point_heatmap: 1.3167, loss_point_offset: 0.0037, loss_point_tangent: 0.0596, loss_point_validity: 0.0000, loss: 1.3801, grad_norm: 3.1806
+2026-08-01 15:11:23,085 - mmdet - INFO - Epoch [1][6550/14065]	lr: 4.000e-04, eta: 1 day, 4:05:41, time: 0.596, data_time: 0.130, memory: 3672, loss_point_heatmap: 1.2790, loss_point_offset: 0.0037, loss_point_tangent: 0.0536, loss_point_validity: 0.0000, loss: 1.3364, grad_norm: 3.0821
+2026-08-01 15:11:53,557 - mmdet - INFO - Epoch [1][6600/14065]	lr: 4.000e-04, eta: 1 day, 4:04:52, time: 0.609, data_time: 0.160, memory: 3672, loss_point_heatmap: 1.3197, loss_point_offset: 0.0037, loss_point_tangent: 0.0516, loss_point_validity: 0.0000, loss: 1.3751, grad_norm: 3.0174
+2026-08-01 15:12:24,164 - mmdet - INFO - Epoch [1][6650/14065]	lr: 4.000e-04, eta: 1 day, 4:04:08, time: 0.612, data_time: 0.143, memory: 3672, loss_point_heatmap: 1.3175, loss_point_offset: 0.0038, loss_point_tangent: 0.0516, loss_point_validity: 0.0000, loss: 1.3729, grad_norm: 3.3505
+2026-08-01 15:12:57,074 - mmdet - INFO - Epoch [1][6700/14065]	lr: 4.000e-04, eta: 1 day, 4:04:19, time: 0.658, data_time: 0.194, memory: 3672, loss_point_heatmap: 1.2530, loss_point_offset: 0.0037, loss_point_tangent: 0.0525, loss_point_validity: 0.0000, loss: 1.3092, grad_norm: 2.9300
+2026-08-01 15:13:26,272 - mmdet - INFO - Epoch [1][6750/14065]	lr: 4.000e-04, eta: 1 day, 4:03:00, time: 0.584, data_time: 0.130, memory: 3672, loss_point_heatmap: 1.2524, loss_point_offset: 0.0038, loss_point_tangent: 0.0568, loss_point_validity: 0.0001, loss: 1.3130, grad_norm: 3.2220
+2026-08-01 15:13:58,563 - mmdet - INFO - Epoch [1][6800/14065]	lr: 4.000e-04, eta: 1 day, 4:02:56, time: 0.646, data_time: 0.178, memory: 3672, loss_point_heatmap: 1.2603, loss_point_offset: 0.0038, loss_point_tangent: 0.0523, loss_point_validity: 0.0000, loss: 1.3164, grad_norm: 3.1943

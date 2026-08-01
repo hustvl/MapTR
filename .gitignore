@@ -1,4 +1,22 @@
-/*.sh
+### Summary
+
+This is a substantial feature branch adding **temporal query propagation (track memory)** to MapTR, enabling query vectors to be carried across frames with ID-aware Hungarian matching, lidar2global extrinsic compensation, and bidirectional offline scene mapping. It also adds stable global IDs for map elements (SHA1 of record tokens), an endpoint-stitching fusion step, JSON output support in the test harness, and a suite of unit tests for the new contracts. The change increases the diff across 14 modified files by +886/-202 lines with 19 new files added.
+
+### Issues Found
+
+| Severity | File:Line | Issue |
+|----------|-----------|-------|
+| WARNING | [`projects/mmdet3d_plugin/maptr/detectors/maptr.py`](projects/mmdet3d_plugin/maptr/detectors/maptr.py:258) | `torch.linalg.inv(target)` can fail with non-invertible transforms — no error handling |
+| WARNING | [`projects/mmdet3d_plugin/maptr/offline/scene_mapper.py`](projects/mmdet3d_plugin/maptr/offline/scene_mapper.py:107) | `_propagate_memory` removed `.clamp(0.0, 1.0)` — callers that assumed clamped values could get out-of-range reference_points |
+| WARNING | [`projects/mmdet3d_plugin/maptr/dense_heads/maptr_head.py`](projects/mmdet3d_plugin/maptr/dense_heads/maptr_head.py:497) | `build_track_memory` with GT matching: assignment-only candidate selection differs from score-only offline filtering |
+| SUGGESTION | [`projects/mmdet3d_plugin/maptr/offline/geometry.py`](projects/mmdet3d_plugin/maptr/offline/geometry.py:180) | `_stitch_by_endpoints` is O(n²) worst-case — large scenes may be slow |
+| SUGGESTION | [`tools/maptr/offline_scene_infer.py`](tools/maptr/offline_scene_infer.py:108) | GPU device parsing has unhandled edge cases for non-cuda devices |
+| SUGGESTION | [`projects/mmdet3d_plugin/maptr/detectors/test_training_memory_scope.py`](projects/mmdet3d_plugin/maptr/detectors/test_training_memory_scope.py:14) | AST-based contract test is fragile to refactoring |
+| SUGGESTION | [`projects/configs/maptr/maptr_tiny_r50_24e.py`](projects/configs/maptr/maptr_tiny_r50_24e.py:254) | `samples_per_gpu=1` comment could be clearer about temporal vs non-temporal scope |
+
+### Recommendation
+
+**APPROVE WITH SUGGESTIONS** — The changes are well-structured, well-tested, and the critical paths have minor addressable issues. The code quality is high with excellent documentation comments throughout./*.sh
 change_submit.py
 cluster_submit.yaml
 
@@ -143,5 +161,18 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local experiments, generated maps and nested dependency checkouts
+/my_results.json
+/my_results.pkl
+/vis_results/
+/MapTR/
+/global_map*.json
+/global_map*.geojson
+/global_map*.png
+/*_nodes.png
+/demo.mp4
+/output.log
+/.dist_test/
 
 cluster.sh

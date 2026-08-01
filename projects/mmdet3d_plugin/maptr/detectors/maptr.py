@@ -122,7 +122,8 @@ class MapTR(MVXTwoStageDetector):
                           gt_labels_3d,
                           img_metas,
                           gt_bboxes_ignore=None,
-                          prev_bev=None):
+                          prev_bev=None,
+                          **dense_point_targets):
         """Forward function'
         Args:
             pts_feats (list[torch.Tensor]): Features of point cloud branch
@@ -140,6 +141,8 @@ class MapTR(MVXTwoStageDetector):
 
         outs = self.pts_bbox_head(
             pts_feats, lidar_feat, img_metas, prev_bev)
+        if getattr(self.pts_bbox_head, 'is_dense_point_head', False):
+            return self.pts_bbox_head.loss(outs, **dense_point_targets)
         loss_inputs = [gt_bboxes_3d, gt_labels_3d, outs]
         losses = self.pts_bbox_head.loss(*loss_inputs, img_metas=img_metas)
         return losses
@@ -235,7 +238,13 @@ class MapTR(MVXTwoStageDetector):
                       gt_bboxes_ignore=None,
                       img_depth=None,
                       img_mask=None,
-                      ):
+                      gt_dense_point_heatmap=None,
+                      gt_dense_point_offset=None,
+                      gt_dense_point_tangent=None,
+                      gt_dense_point_tangent_validity=None,
+                      gt_dense_point_regression_mask=None,
+                      gt_dense_point_collision_mask=None,
+                      **kwargs):
         """Forward training function.
         Args:
             points (list[torch.Tensor], optional): Points of each sample.
@@ -277,9 +286,17 @@ class MapTR(MVXTwoStageDetector):
             prev_bev = None
         img_feats = self.extract_feat(img=img, img_metas=img_metas)
         losses = dict()
+        dense_point_targets = dict(
+            gt_dense_point_heatmap=gt_dense_point_heatmap,
+            gt_dense_point_offset=gt_dense_point_offset,
+            gt_dense_point_tangent=gt_dense_point_tangent,
+            gt_dense_point_tangent_validity=gt_dense_point_tangent_validity,
+            gt_dense_point_regression_mask=gt_dense_point_regression_mask,
+            gt_dense_point_collision_mask=gt_dense_point_collision_mask)
         losses_pts = self.forward_pts_train(img_feats, lidar_feat, gt_bboxes_3d,
                                             gt_labels_3d, img_metas,
-                                            gt_bboxes_ignore, prev_bev)
+                                            gt_bboxes_ignore, prev_bev,
+                                            **dense_point_targets)
 
         losses.update(losses_pts)
         return losses
@@ -347,18 +364,38 @@ class MapTR(MVXTwoStageDetector):
             result_dict['attrs_3d'] = attrs.cpu()
 
         return result_dict
-    def simple_test_pts(self, x, lidar_feat, img_metas, prev_bev=None, rescale=False):
-        """Test function"""
-        outs = self.pts_bbox_head(x, lidar_feat, img_metas, prev_bev=prev_bev)
 
+    @torch.no_grad()
+    def offline_extract_bev(self, img, img_metas, points=None):
+        """Extract one cold decoder-input BEV embedding for atlas caching."""
+        if not isinstance(img_metas, list) or len(img_metas) != 1:
+            raise ValueError('Offline BEV extraction requires exactly one img_meta.')
+        lidar_feat = None
+        if self.modality == 'fusion':
+            if points is None:
+                raise ValueError('Fusion offline BEV extraction requires points.')
+            lidar_feat = self.extract_lidar_feat(points)
+        img_feats = self.extract_feat(img=img, img_metas=img_metas)
+        return self.pts_bbox_head(
+            img_feats, lidar_feat, img_metas, prev_bev=None, only_bev=True)
+
+    @torch.no_grad()
+    def offline_decode_bev(self, bev_embed, img_metas):
+        """Decode externally supplied atlas tile features without query memory."""
+        return self.pts_bbox_head.decode_from_bev(bev_embed, img_metas)
+
+    def simple_test_pts(self, x, lidar_feat, img_metas, prev_bev=None, rescale=False):
+        """Test function for legacy vectors or dense point tensors."""
+        outs = self.pts_bbox_head(x, lidar_feat, img_metas, prev_bev=prev_bev)
+        if getattr(self.pts_bbox_head, 'is_dense_point_head', False):
+            return outs['bev_embed'], self.pts_bbox_head.get_bboxes(
+                outs, img_metas, rescale=rescale)
         bbox_list = self.pts_bbox_head.get_bboxes(
             outs, img_metas, rescale=rescale)
-        
         bbox_results = [
             self.pred2result(bboxes, scores, labels, pts)
             for bboxes, scores, labels, pts in bbox_list
         ]
-        # import pdb;pdb.set_trace()
         return outs['bev_embed'], bbox_results
     def simple_test(self, img_metas, img=None, points=None, prev_bev=None, rescale=False, **kwargs):
         """Test function without augmentaiton."""

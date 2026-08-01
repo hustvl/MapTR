@@ -108,7 +108,9 @@ class GridMask(nn.Module):
         r = np.random.randint(self.rotate)
         mask = Image.fromarray(np.uint8(mask))
         mask = mask.rotate(r)
-        mask = np.asarray(mask)
+        # PIL-backed arrays returned by np.asarray are read-only.  Materialize
+        # an owned, writable array before torch.from_numpy consumes it.
+        mask = np.asarray(mask).copy()
         mask = mask[(hh-h)//2:(hh-h)//2+h, (ww-w)//2:(ww-w)//2+w]
 
         mask = torch.from_numpy(mask).to(x.dtype).cuda()

@@ -317,6 +317,51 @@ class MapTRHead(DETRHead):
         }
 
         return outs
+
+    @force_fp32(apply_to=('bev_embed',))
+    def decode_from_bev(self, bev_embed, img_metas):
+        """Decode cached atlas features without temporal query propagation."""
+        if bev_embed.ndim != 3:
+            raise ValueError('bev_embed must have shape [B, H*W, C].')
+        expected = self.bev_h * self.bev_w
+        if bev_embed.shape[1:] != (expected, self.embed_dims):
+            raise ValueError('Cached BEV shape does not match this MapTR head.')
+        if not isinstance(img_metas, list) or len(img_metas) != bev_embed.shape[0]:
+            raise ValueError('img_metas must contain one item per cached BEV.')
+        dtype = bev_embed.dtype
+        if self.query_embed_type == 'all_pts':
+            object_query_embeds = self.query_embedding.weight.to(dtype)
+        elif self.query_embed_type == 'instance_pts':
+            object_query_embeds = (
+                self.pts_embedding.weight.unsqueeze(0) +
+                self.instance_embedding.weight.unsqueeze(1)).flatten(0, 1).to(dtype)
+        else:
+            raise ValueError('Unsupported query_embed_type: {}'.format(self.query_embed_type))
+        decoder_bev, hs, init_reference, inter_references = (
+            self.transformer.decode_from_bev_features(
+                bev_embed, object_query_embeds, self.bev_h, self.bev_w,
+                reg_branches=self.reg_branches if self.with_box_refine else None,
+                cls_branches=self.cls_branches if self.as_two_stage else None,
+                img_metas=img_metas))
+        hs = hs.permute(0, 2, 1, 3)
+        classes, boxes, points = [], [], []
+        for level in range(hs.shape[0]):
+            reference = init_reference if level == 0 else inter_references[level - 1]
+            tmp = self.reg_branches[level](hs[level])
+            tmp[..., :2] += inverse_sigmoid(reference)[..., :2]
+            box, point = self.transform_box(tmp.sigmoid())
+            classes.append(self.cls_branches[level](
+                hs[level].view(bev_embed.shape[0], self.num_vec,
+                               self.num_pts_per_vec, -1).mean(2)))
+            boxes.append(box)
+            points.append(point)
+        return dict(
+            bev_embed=decoder_bev,
+            all_cls_scores=torch.stack(classes),
+            all_bbox_preds=torch.stack(boxes),
+            all_pts_preds=torch.stack(points),
+            enc_cls_scores=None, enc_bbox_preds=None, enc_pts_preds=None)
+
     def transform_box(self, pts, y_first=False):
         """
         Converting the points set into bounding box.

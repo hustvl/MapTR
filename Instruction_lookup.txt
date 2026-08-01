@@ -1,0 +1,19 @@
+CUDA_VISIBLE_DEVICES=3 python tools/test.py     projects/configs/maptr/maptr_tiny_r50_24e.py     ckpt/maptr_tiny_r50_24e.pth     --out debug.pkl
+
+
+lie@gpu-7v100-35-208:/hqlab/dataset_nas2_2/nuscenes/v1.0_trainval
+
+
+CUDA_VISIBLE_DEVICES=2,3,4 bash 你的脚本.sh configs/xxx.py checkpoints/xxx.pth 3 --out my_results.pkl
+
+
+/xy/MapTR/data/nuscenes$ ln -s /hqlab/dataset_nas2_2/nuscenes/v1.0_trainval/samples ./samples
+/xy/MapTR/data/nuscenes$ ln -s /hqlab/dataset_nas2_2/nuscenes/v1.0_trainval/sweeps ./sweeps
+/xy/MapTR/data/nuscenes$ ln -s /hqlab/dataset_nas2_2/nuscenes/v1.0_trainval/v1.0-trainval ./v1.0-trainval
+
+nohup python tools/create_data.py nuscenes \
+    --root-path /hqlab/dataset_nas2_2/nuscenes/v1.0_trainval \
+    --out-dir ./data/nuscenes \
+    --extra-tag nuscenes \
+    --version v1.0 \
+    --canbus ./data > data_prep.log 2>&1 &

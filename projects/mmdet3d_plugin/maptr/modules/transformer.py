@@ -323,33 +323,32 @@ class MapTRPerceptionTransformer(BaseModule):
             grid_length=grid_length,
             bev_pos=bev_pos,
             prev_bev=prev_bev,
-            **kwargs)  # bev_embed shape: bs, bev_h*bev_w, embed_dims
+            **kwargs)
+        return self.decode_from_bev_features(
+            bev_embed, object_query_embed, bev_h, bev_w,
+            reg_branches=reg_branches, cls_branches=cls_branches, **kwargs)
 
-        bs = mlvl_feats[0].size(0)
-        query_pos, query = torch.split(
-            object_query_embed, self.embed_dims, dim=1)
+    def decode_from_bev_features(self, bev_embed, object_query_embed, bev_h,
+                                 bev_w, reg_branches=None, cls_branches=None,
+                                 **kwargs):
+        """Run decoder-only inference from externally supplied BEV features."""
+        if bev_embed.ndim != 3:
+            raise ValueError('bev_embed must have shape [B, H*W, C].')
+        bs, token_count, channels = bev_embed.shape
+        if token_count != bev_h * bev_w or channels != self.embed_dims:
+            raise ValueError('Unexpected cached BEV feature shape.')
+        query_pos, query = torch.split(object_query_embed, self.embed_dims, dim=1)
         query_pos = query_pos.unsqueeze(0).expand(bs, -1, -1)
         query = query.unsqueeze(0).expand(bs, -1, -1)
-        reference_points = self.reference_points(query_pos)
-        reference_points = reference_points.sigmoid()
+        reference_points = self.reference_points(query_pos).sigmoid()
         init_reference_out = reference_points
-
         query = query.permute(1, 0, 2)
         query_pos = query_pos.permute(1, 0, 2)
-        bev_embed = bev_embed.permute(1, 0, 2)
-
+        decoder_value = bev_embed.permute(1, 0, 2)
         inter_states, inter_references = self.decoder(
-            query=query,
-            key=None,
-            value=bev_embed,
-            query_pos=query_pos,
-            reference_points=reference_points,
-            reg_branches=reg_branches,
+            query=query, key=None, value=decoder_value, query_pos=query_pos,
+            reference_points=reference_points, reg_branches=reg_branches,
             cls_branches=cls_branches,
             spatial_shapes=torch.tensor([[bev_h, bev_w]], device=query.device),
-            level_start_index=torch.tensor([0], device=query.device),
-            **kwargs)
-
-        inter_references_out = inter_references
-
-        return bev_embed, inter_states, init_reference_out, inter_references_out
+            level_start_index=torch.tensor([0], device=query.device), **kwargs)
+        return decoder_value, inter_states, init_reference_out, inter_references

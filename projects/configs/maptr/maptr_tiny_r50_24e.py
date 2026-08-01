@@ -49,6 +49,32 @@ bev_h_ = 200
 bev_w_ = 100
 queue_length = 1 # each sequence contains `queue_length` frames.
 
+# Fixed-grid supervision for the future Detect-then-Connect dense point head.
+# The detector head is not enabled in this legacy MapTR config yet; setting this
+# flag makes the dataset emit compatible GT tensors for inspection and testing.
+dense_point_target = dict(
+    enabled=True,
+    height=bev_h_,
+    width=bev_w_,
+    num_classes=num_map_classes,
+    sample_interval=0.75,
+    gaussian_sigma=1.0,
+    gaussian_radius=3,
+)
+
+# Atlas-first offline reconstruction: frame BEV features are fused once into a
+# global raster, then cold-decoded in unique non-overlapping output cores.
+offline_feature_atlas = dict(
+    resolution_m=0.3,
+    margin_m=6.0,
+    storage_dtype='float16',
+    center_weight_floor=0.1,
+    center_weight_power=2.0,
+    tile_halo_m=6.0,
+    core_coverage_threshold=0.30,
+    output_score_threshold=0.30,
+)
+
 model = dict(
     type='MapTR',
     use_grid_mask=True,
@@ -247,6 +273,7 @@ data = dict(
         padding_value=-10000,
         map_classes=map_classes,
         queue_length=queue_length,
+        dense_point_target=dense_point_target,
         # we use box_type_3d='LiDAR' in kitti and nuscenes dataset
         # and box_type_3d='Depth' in sunrgbd and scannet dataset.
         box_type_3d='LiDAR'),

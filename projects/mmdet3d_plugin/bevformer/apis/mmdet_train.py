@@ -103,7 +103,9 @@ def custom_train_detector(model,
             'config is now expected to have a `runner` section, '
             'please set `runner` in your config.', UserWarning)
     else:
-        if 'total_epochs' in cfg:
+        # IterBasedRunner exposes max_iters rather than max_epochs.  Keep the
+        # legacy consistency check only for epoch-based runner configurations.
+        if 'total_epochs' in cfg and 'max_epochs' in cfg.runner:
             assert cfg.total_epochs == cfg.runner.max_epochs
     if eval_model is not None:
         runner = build_runner(
